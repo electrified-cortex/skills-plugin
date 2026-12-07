@@ -16,6 +16,10 @@ When an instructions file or markdown document needs token reduction without los
 
 When running any GitHub Copilot CLI operation -- ask, explain, or review -- via the standalone binary.
 
+## delegate
+
+When someone else should do the work while this session manages it -- another session, or a repository's Foreman.
+
 ## dispatch
 
 When the agent needs to run isolated work in a sub-agent, background process, or at a specific model tier.

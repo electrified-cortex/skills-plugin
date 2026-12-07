@@ -2,6 +2,7 @@ capability-cache: check capability cache, cache model availability, probe copilo
 code-review/: tiered code review, security review, correctness review, code quality, change review, architectural risk
 compression: compress this file, reduce tokens, shrink instructions, caveman compress, ultra compress, full compress, lite compress
 copilot-cli/: use copilot CLI, copilot command, run copilot, ask copilot, explain with copilot, copilot review
+delegate/: /delegate, delegate this, hand this off, have another session do it, spin up a foreman, tell the foreman
 dispatch/: run in background, spawn subagent, background task, isolated agent execution, dispatch subagent, background agent
 file-watching: watch a file, monitor file changes, file mtime change, react on file write
 github/: github CLI, gh command, github operations, github actions, github PRs, github repos
