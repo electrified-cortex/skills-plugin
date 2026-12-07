@@ -19,7 +19,7 @@ Small: sub-agent.
 Unless work small, give to session already doing that kind of work, if one exists. User asks for session or Foreman: give them that. Sub-skill missing: say so, stop.
 
 Brief:
-Goal, scope, numbered testable criteria. Clear enough to act without you. Settle any question changing result first. Say what it may and may not do; pass on what you know.
+Goal, scope, numbered testable criteria. Clear enough to act without you. Settle any question changing result first. Say what it may and may not do; pass on what you know. Ask it to make no mess: only scratch files it needs, removed when done, anything left behind reported.
 Talk to session as colleague: question or change of mind = plain message, not brief.
 
 Start session:

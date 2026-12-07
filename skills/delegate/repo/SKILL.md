@@ -34,7 +34,7 @@ Before: <briefs that must wait for this one, or none>
 
 P1 goes ahead of all not yet started. P2 normal. P3 waits until nothing else does. Then rest of brief, plus base branch, whether new deps allowed, exact build and test commands known, with any setting they need. Name folders outside repo that build reads or writes, and any that mustn't be written to. User wants worktrees in particular place: say where. Else Foreman picks. Asking it to set something up or push branch needs no brief.
 
-Expect short reply with plan. Foreman goes idle while workers run: normal. It messages you when something needs you. Before calling it stuck (you or user), look for recent commits or changed files in its worktrees. `ruling needed` is question like any other. Before sending ruling, check it against code on branches it touches and your earlier rulings.
+Expect short reply with plan. Foreman goes idle while workers run: normal. It messages you when something needs you. Before calling it stuck (you or user), look for recent commits or changed files in its worktrees. `ruling needed` is question like any other. Before sending ruling, check it against code on branches it touches, any spec for that work, and your earlier rulings.
 
 Take branch:
 On `branch ready`, check it and, if user allows, merge as `../SKILL.md` says. After merging, run commands `branch ready` listed, then send `merged <brief> as <sha>`. Send it too when user merged branch. Branch may sit on other unmerged work: merge in order it states.
