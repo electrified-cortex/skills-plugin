@@ -1,0 +1,45 @@
+# Pod setup
+
+Copy-paste steps for the repo sub-skill. Bash. `PODSRC` = full path of this folder. Files here are named for where they land.
+
+1. Locate. `SCOPE` empty = whole repo, else folder path from repo root.
+
+```bash
+SCOPE=""
+MAIN=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+POD="$MAIN${SCOPE:+/$SCOPE}/.foreman"
+```
+
+2. Check. Stop and tell user if: another `.foreman/` sits in a scope above or below; `$POD/CLAUDE.md` exists; `$POD/.claude/settings.json` names another agent.
+
+```bash
+find "$MAIN" -maxdepth 6 -name .foreman -type d -not -path '*/.git/*' -not -path '*/node_modules/*' -prune
+cat "$POD/.claude/settings.json" "$POD/status.md" 2>/dev/null
+ls "$POD/CLAUDE.md" 2>/dev/null
+```
+
+3. Make the folder and keep it out of git (every scope, every way to start):
+
+```bash
+mkdir -p "$POD/.claude"
+git -C "$MAIN" check-ignore -q "$POD" || printf '.foreman/\n' >> "$(git -C "$MAIN" rev-parse --path-format=absolute --git-path info/exclude)"
+git -C "$MAIN" check-ignore -v "$POD"
+```
+
+Last line must print the `.foreman/` rule. Never add it to a tracked file.
+
+4. Agent key (pod way only). No `settings.json`: copy. Exists: add only the `agent` key from `settings.json` by editing.
+
+```bash
+[ -e "$POD/.claude/settings.json" ] || cp "$PODSRC/settings.json" "$POD/.claude/settings.json"
+```
+
+5. Start. Desktop: `start_session`, `cwd` = `$POD`, no worktree. Command line, user runs: `cd "$POD" && claude "<first prompt>"`. First prompt: fill `first-prompt.txt`.
+
+6. Tell user, do not write. Folder must be trusted. Session there skips the repo's `.claude/settings.json` (deny rules, hooks, settings don't apply). Foreman needs read access one folder up; user copies:
+
+```bash
+cp "$PODSRC/settings.local.json" "$POD/.claude/settings.local.json"
+```
+
+Tighter rules than `auto`, repo settings to keep: theirs to write.
