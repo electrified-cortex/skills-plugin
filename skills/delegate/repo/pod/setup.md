@@ -10,7 +10,7 @@ MAIN=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 POD="$MAIN${SCOPE:+/$SCOPE}/.foreman"
 ```
 
-2. Check. Stop and tell user if: another `.foreman/` sits in a scope above or below; `$POD/CLAUDE.md` exists; `$POD/.claude/settings.json` names another agent.
+2. Check. Stop and tell user if: another `.foreman/` sits in a scope above or below, even an empty one with no running Foreman (they must remove it); `$POD/CLAUDE.md` exists; `$POD/.claude/settings.json` has an `agent` other than `electrified-cortex-skills:foreman`. Needs git 2.31 or later.
 
 ```bash
 find "$MAIN" -maxdepth 6 -name .foreman -type d -not -path '*/.git/*' -not -path '*/node_modules/*' -prune
