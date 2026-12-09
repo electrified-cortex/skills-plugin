@@ -1,29 +1,41 @@
 ---
 name: repo
 description: >-
-  Sub-skill of delegate for a repository's work: find or start its Foreman, brief
-  it and take its branches. Triggers - delegate repo work, find the foreman, start
+  Sub-skill of delegate for a repository's work, or a folder's within it: find or
+  start its Foreman, brief it and take its branches. Triggers - delegate repo work, find the foreman, start
   a foreman, spin up a foreman, run this repo's tasks.
 ---
 
-Read `../SKILL.md` first if not yet: all of it applies. Adds what Foreman needs.
+# Repo
+
+Read `../SKILL.md` first if not read: all of it applies.
 
 Find or start Foreman:
-One Foreman per repo. Ordinary session: sub-session of yours or own session. Keeps record in `.foreman/` at root of repo main checkout. Check `.foreman/status.md` first:
 
-No file or first line `none`: Foreman in worktree may be unable to write it. Look for running Foreman by name (below), send briefs. None: start one.
+One Foreman per scope: whole repo, or folder of it (monorepo: several Foremen may work at once). Scopes mustn't overlap: whole-repo Foreman rules out others; folder's Foreman rules out one for folder above or below. Look for other `.foreman/` folders before starting one. Brief Foreman whose scope holds files; brief spanning scopes split by owner, `After:` links between parts. Foreman = ordinary session: sub-session of yours or own session; it may itself give briefs to another. Keeps record in `.foreman/` in its scope's folder of repo main checkout. Read `.foreman/status.md` there first:
+
+No file, or first line `none`: Foreman in worktree may be unable to write it. Look for running Foreman by name (below), send briefs. None: start one.
 Names session you can see and reach: send briefs.
-Names one you cannot see or reach: look by name too. None: tell user. Start another only if user says so, and say in its first prompt it replaces that one.
-Turns you away: if because it stood down, start one. Else tell user.
+Names one you can't see or reach: look by name too. None: tell user. Only if user says so, start another, saying in first prompt it replaces that one.
+Turns you away: if because it stood down, start one; else tell user.
 
-Foreman's session named `Foreman: <repository>` (main checkout folder name, number after for replacement). `ListAgents` shows running sessions. Cannot list: ask user whether Foreman running before starting one.
+Foreman session named `Foreman: <repository>` (main checkout folder name) for whole repo; `Foreman: <repository>/<path>` for folder, path from repo root; number after for replacement. `ListAgents` shows running sessions. Can't list: ask user whether Foreman running before starting one.
 
-Name session that way so others find it. Sonnet, medium effort (high for large or tangled work). First prompt: says it is Foreman, who it answers to (only you, you first while others may add work, default; or every session equally), and to read and follow `<full path of delegate folder, one up from this one>/agents/foreman.md`. Where you can pick `foreman` agent as session's own agent, pick it, leave out path. Never run as sub-agent.
+Name session so others find it. Use Sonnet, medium effort (high for large or tangled work). Never run as sub-agent.
 
-Foreman for you alone can sit wherever in repo you start it. Shared, standing one does better with `.foreman/` as working folder: it can hold own `CLAUDE.md` (setup, worktree location, other standing rules) and `.claude/` settings with access one folder up, tighter than `auto` if wanted. Session there doesn't get repo's `.claude/settings.json`, so needed rules go in its own. Those rules are user's to write: propose, don't write.
+Foreman must keep instructions whole life, after compaction too; workers mustn't take them as theirs. `CLAUDE.md` does neither: every sub-agent reads it. So never put instructions in one. Run Foreman as own agent; instructions = its system prompt. Use first you can:
 
-Give work:
-Send one brief per piece of formal work to be done and checked. Every brief opens with:
+1. Pod. Make `.foreman/` in scope's folder of repo main checkout (root for whole repo), if absent, with `.claude/settings.json` holding key `"agent": "electrified-cortex-skills:foreman"`. Key is neither trust nor permission setting, so you may add it; if file exists, add only that key. If it names other agent, or `.foreman/CLAUDE.md` exists (all of it reaches every worker): tell user, stop. Start session with `.foreman/` as working folder, no worktree of own: Desktop app, `start_session` with that `cwd`; command line, only where `../SKILL.md` allows, give user `cd .foreman && claude "<first prompt>"` to run, as shell tool can't run interactive session. Folder must be trusted: if not, tell user. Session there doesn't get repo's own `.claude/settings.json`, so its deny rules, hooks, settings don't apply to Foreman or workers: tell user. Without access to folder one up, Foreman can't read repo: propose to user this basic file, `.foreman/.claude/settings.local.json`, for them to write: `{"permissions": {"additionalDirectories": [".."]}}`. Any tighter rules than `auto`, and whatever of repo's own settings they want kept, are theirs to write too: propose them, don't write them. Before deleting `.foreman/`, stand its Foreman down. Deleting costs Foreman's notes, incl. text of briefs it held, its settings, uncommitted work in its worktrees; Managers resend open briefs; committed branches stay. Start new Foreman after `git worktree prune`, which only drops entries whose folders are gone.
+2. Command line: `--agent electrified-cortex-skills:foreman` from any folder.
+3. Otherwise first prompt tells it to read and follow `<full path of delegate folder, one up from this one>/agents/foreman.md`, and re-read whenever context compacted.
+
+Whichever way, before Foreman first runs, keep `.foreman/` out of git: if `git check-ignore -q .foreman/` says not ignored, add `.foreman/` to repo local exclude file (find with `git rev-parse --git-path info/exclude`), never tracked file. One entry covers every scope's folder.
+
+Whichever way, first prompt gives own session name, says it is Foreman and who it answers to (only you; you first while others may add work, default; or every session equally), asks it to open first reply by quoting, word for word, first sentence under `Rules` in its instructions, and send to you. It can't find own name elsewhere. Wrong agent name fails without error, leaves session with no role. Compare quote with same sentence in `agents/foreman.md`. Mismatch or none: agent didn't load (wrong name, plugin missing or off): tell user, and send same session way 3 instruction.
+
+Give it work:
+
+Send one brief per piece of formal work to be done and checked. Write briefs and messages to Foreman ultra-compressed: fragments, not sentences; no articles, filler, pleasantries or hedging; `X → Y` for cause or sequence; every modal, negation, condition, path, command, number and name kept. Terse not thin: goal, scope, done-when and what is ruled out stay. Foreman passes same style to its workers. Every brief opens with:
 
 ```text
 Brief: <short unique name>
@@ -32,14 +44,16 @@ After: <briefs that must be done first, or none>
 Before: <briefs that must wait for this one, or none>
 ```
 
-P1 goes ahead of all not yet started. P2 normal. P3 waits until nothing else does. Then rest of brief, plus base branch, whether new deps allowed, exact build and test commands known, with any setting they need. Name folders outside repo that build reads or writes, and any that mustn't be written to. User wants worktrees in particular place: say where. Else Foreman picks. Asking it to set something up or push branch needs no brief.
+Priority orders briefs sharing files: P1 first, P2 normal, P3 last. Briefs sharing no files run at same time. Then rest of brief: what done means and how strongly it must be shown (e.g. seen running, or passing tests enough), base branch, whether new deps allowed, exact build and test commands known, with any setting they need. Name repo files work changes by path from repo root, so Foreman can tell which briefs overlap; brief for prose says what good enough. Briefs building on each other link with `After:`, so Foreman stacks them, not meet conflict. Name folders outside repo that build reads or writes, and any that mustn't be written to. User wants worktrees in particular place: say where; else Foreman picks. Asking to set something up or push branch needs no brief.
 
-Expect short reply with plan. Foreman goes idle while workers run: normal. It messages you when something needs you. Before calling it stuck (you or user), look for recent commits or changed files in its worktrees. `ruling needed` is question like any other. Before sending ruling, check it against code on branches it touches, any spec for that work, and your earlier rulings.
+Don't ask for progress narration; don't read workers' output: ask for verdict and where evidence is. Expect short reply with plan. Foreman goes idle while workers run; normal; it messages you when needs you. Before you or user call it stuck, look for recent commits or changed files in its worktrees. `ruling needed` is question like any other; before sending ruling, check against code on branches it touches, any spec for that work, earlier rulings. `friction` is Foreman's note on what slowed it or could be better: pass to user, act only on their word.
 
 Take branch:
-On `branch ready`, check it and, if user allows, merge as `../SKILL.md` says. After merging, run commands `branch ready` listed, then send `merged <brief> as <sha>`. Send it too when user merged branch. Branch may sit on other unmerged work: merge in order it states.
+
+On `branch ready`, check it and, if user allows, merge as `../SKILL.md` says. After merging, run commands `branch ready` listed, then send `merged <brief> as <sha>`. Send too when user merged branch. Branch may sit on other unmerged work: merge in order it states.
 
 Finish:
-End Foreman only with `stand down`. Send that only to one that answers to you and holds no one else's work.
+
+End Foreman only with `stand down`; send that only to one that answers to you and holds no one else's work.
 
 Related: `delegate`

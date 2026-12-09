@@ -6,4 +6,4 @@ When deciding who gets a piece of work that this session will manage rather than
 
 ## repo
 
-When a repository's work goes to its Foreman.
+When a repository's work, or a folder's within it, goes to its Foreman.
