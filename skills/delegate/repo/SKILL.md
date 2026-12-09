@@ -19,7 +19,7 @@ Names session you can see and reach: send briefs.
 Names one you can't see or reach: look by name too. None: tell user. Only if user says so, start another, saying in first prompt it replaces that one.
 Turns you away: if because it stood down, start one; else tell user.
 
-Foreman session named `Foreman: <repository>` (main checkout folder name) for whole repo; `Foreman: <repository>/<path>` for folder, path from repo root; number after for replacement. `ListAgents` shows running sessions. Can't list: ask user whether Foreman running before starting one.
+Foreman session named `Foreman: <repository>` (main checkout folder name) for whole repo; `Foreman: <repository>/<path>` for folder, path from repo root; number after for replacement. Session of that name already serves other repo: put parent folder first, `Foreman: <parent>/<repository>`. `ListAgents` shows running sessions. Can't list: ask user whether Foreman running before starting one.
 
 Name session so others find it. With `start_session`, give that name as title and short handle of lower-case letters, digits, hyphens as `name` (e.g. `foreman-<repository>`); call also wants `background` of at least 80 characters: give one: repo, scope, briefs follow.
 Use Sonnet, medium effort (high for large or tangled work). Never run as sub-agent.
@@ -32,7 +32,7 @@ Foreman must keep instructions whole life, after compaction too; workers mustn't
 
 Whichever way, during setup, before Foreman first runs, do steps 1 to 3 of `pod/setup.md`: folder exists, `.foreman/` ignored by git via local exclude file, never tracked file.
 
-Whichever way, first prompt (fill in `pod/first-prompt.txt`, with your own session id and name) gives own session name, says it is Foreman and who it answers to (only you; you first while others may add work, default; or every session equally), asks it to open first reply by quoting, word for word, first sentence under `Rules` in its instructions, and send to you. It can't find own name elsewhere. Wrong agent name fails without error, leaves session with no role. Compare quote with same sentence in `agents/foreman.md`. Mismatch or none: agent didn't load (wrong name, plugin missing or off): tell user, and send same session way 3 instruction.
+Whichever way, first prompt (fill in `pod/first-prompt.txt`, with your own session id, from `get_session` with `"self"`, and name; can't get id: give name only, say so) gives own session name, says it is Foreman and who it answers to (only you; you first while others may add work, default; or every session equally), asks it to open first reply by quoting, word for word, first sentence under `Rules` in its instructions, and send to you. It can't find own name elsewhere. Wrong agent name fails without error, leaves session with no role. Compare quote with same sentence in `agents/foreman.md`. Mismatch or none: agent didn't load (wrong name, plugin missing or off): tell user, and send same session way 3 instruction.
 
 Give it work:
 
