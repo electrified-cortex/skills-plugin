@@ -6,6 +6,7 @@ Copy-paste steps for the repo sub-skill. Bash. `PODSRC` = full path of this fold
 
 ```bash
 SCOPE=""
+PODSRC="<full path of this pod folder>"
 MAIN=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 POD="$MAIN${SCOPE:+/$SCOPE}/.foreman"
 ```
@@ -34,7 +35,7 @@ Last line must print the `.foreman/` rule. Never add it to a tracked file.
 [ -e "$POD/.claude/settings.json" ] || cp "$PODSRC/settings.json" "$POD/.claude/settings.json"
 ```
 
-5. Start. Desktop: `start_session`, `cwd` = `$POD`, no worktree. Command line, user runs: `cd "$POD" && claude "<first prompt>"`. First prompt: fill `first-prompt.txt`.
+5. Start. Desktop: `start_session`, `cwd` = `$POD`, no worktree. Command line, user runs: `cd "$POD" && claude "<first prompt>"`. First prompt: fill `first-prompt.txt` and send all of it. Other choices for "You answer to": "only me", or "every session equally". A replacement adds: "You replace <old name>."
 
 6. Tell user, do not write. Folder must be trusted. Session there skips the repo's `.claude/settings.json` (deny rules, hooks, settings don't apply). Foreman needs read access one folder up; user copies:
 
