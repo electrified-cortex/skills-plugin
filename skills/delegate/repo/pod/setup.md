@@ -7,7 +7,9 @@ Copy-paste steps for the repo sub-skill. Bash. `PODSRC` = full path of this fold
 ```bash
 SCOPE=""
 PODSRC="<full path of this pod folder>"
-MAIN=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+GITDIR=$(git rev-parse --path-format=absolute --git-common-dir)
+WT=$(git --git-dir="$GITDIR" config core.worktree)
+if [ -n "$WT" ]; then MAIN=$(git -C "$GITDIR" -C "$WT" rev-parse --show-toplevel); else MAIN=$(dirname "$GITDIR"); fi
 POD="$MAIN${SCOPE:+/$SCOPE}/.foreman"
 ```
 
@@ -17,7 +19,11 @@ POD="$MAIN${SCOPE:+/$SCOPE}/.foreman"
 find "$MAIN" -maxdepth 6 -name .foreman -type d -not -path '*/.git/*' -not -path '*/node_modules/*' -prune
 cat "$POD/.claude/settings.json" "$POD/status.md" 2>/dev/null
 ls "$POD/CLAUDE.md" 2>/dev/null
+TOP="$MAIN"; while UP=$(git -C "$TOP" rev-parse --show-superproject-working-tree) && [ -n "$UP" ]; do TOP="$UP"; done
+D="$MAIN"; while [ "$D" != "$TOP" ] && [ "$D" != "$(dirname "$D")" ]; do D=$(dirname "$D"); ls -d "$D/.foreman" 2>/dev/null; done
 ```
+
+Last line prints one in an enclosing repo: ask user whether it covers this submodule.
 
 3. Make the folder and keep it out of git (every scope, every way to start):
 
