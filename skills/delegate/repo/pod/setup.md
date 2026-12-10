@@ -41,12 +41,12 @@ Last line must print the `.foreman/` rule. Never add it to a tracked file.
 [ -e "$POD/.claude/settings.json" ] || cp "$PODSRC/settings.json" "$POD/.claude/settings.json"
 ```
 
-5. Start. Desktop: `start_session`, `cwd` = `$POD`, no worktree. Command line, user runs: `cd "$POD" && claude "<first prompt>"`. First prompt: fill `first-prompt.txt` and send all of it. Other choices for "You answer to": "only me", or "every session equally". A replacement adds: "You replace <old name>."
-
-6. Tell user, do not write. Folder must be trusted. Session there skips the repo's `.claude/settings.json` (deny rules, hooks, settings don't apply). Foreman needs read access one folder up; user copies:
+5. Ask once, before starting. The access is the user's call; never set folder trust yourself. One question: "Start `<name>` in `<POD>`, with file access to the folder above `.foreman/` (reading, and editing as its permission mode allows)?" Say too that a session there skips the repo's `.claude/settings.json` (deny rules, hooks, settings don't apply). Only their own words to you count. On yes, run:
 
 ```bash
-cp "$PODSRC/settings.local.json" "$POD/.claude/settings.local.json"
+[ -e "$POD/.claude/settings.local.json" ] || cp "$PODSRC/settings.local.json" "$POD/.claude/settings.local.json"
 ```
 
-Tighter rules than `auto`, repo settings to keep: theirs to write.
+No yes: copy nothing, do not start. Blocked: give the user that command with full paths, do not work round it, and start only once they have run it. A `settings.local.json` already there, tighter rules than `auto`, repo settings to keep: theirs to write.
+
+6. Start. Desktop: `start_session`, `cwd` = `$POD`, no worktree. Command line, user runs: `cd "$POD" && claude "<first prompt>"`. First prompt: fill `first-prompt.txt` and send all of it. Other choices for "You answer to": "only me", or "every session equally". A replacement adds: "You replace <old name>." Folder not trusted: tell user.
