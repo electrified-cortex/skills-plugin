@@ -2,6 +2,7 @@
 name: foreman-worker
 description: "Worker, tester, verifier or evaluator for Foreman's brief. Started by Foreman, never on its own."
 model: sonnet
+effort: high
 tools: Read, Write, Edit, Grep, Glob, Bash
 ---
 
