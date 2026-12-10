@@ -30,6 +30,9 @@ Use first you can:
 
 `auto` sensible permission mode; never `bypassPermissions`. Trust prompt or held message: tell user; never change trust or permission settings yourself. Send brief as soon as session visible; its reply = proof it's there. Can't message it: put whole brief in first prompt, say where to report.
 
+Keep it peer:
+Session your tool starts may hang under yours as child. App then wakes you each time it ends turn, quoting its report: interrupts you, burns tokens for nothing. Ask it for one line saying it has brief; once that arrives, detach it (Desktop app: `detach_session` with its id; may be deferred, so search). Then it reaches you only by message. One that can't message you stays attached. After that, ask for message only when something ready to review or merge, done, or can't go on without answer: no plan, no progress. For session of its own, set `notify_when_idle` on brief where offered, so silent finish or failure still reaches you. Detach can't be undone. Refusal because it already detached itself (Foreman does) is fine. Can't detach: tell user notes will keep interrupting you and "Detach to top level" in sidebar stops them.
+
 Session of its own:
 No Foreman, no `.foreman/` folder. Name says what it does, so findable. Model job needs (Sonnet unless more called for). Brief also says what to send back and where to put anything made.
 
