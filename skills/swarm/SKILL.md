@@ -316,7 +316,7 @@ D5. Custom entry with no class, no override: haiku-class.
 
 D6. Confidence rating set by arbiter (rule in `arbiter-prompt.md`); host reports unchanged.
 
-D7. `.hash-record/` base: workspace root (repo/project root containing reviewed artifact; worktree root in worktree). Relative `.hash-record/` resolves against it. Ambiguous: dir containing `problem` artifact's nearest root marker (e.g., `.git`). Convo subject (no artifact path): host's current workspace root. Windows: keep root short; cache paths add ~150 chars vs 260-char limit.
+D7. `.hash-record/` base: workspace root (repo/project root containing reviewed artifact; worktree root in worktree). Relative `.hash-record/` resolves against it. Ambiguous: dir containing `problem` artifact's nearest root marker (e.g., `.git`). Convo subject (no artifact path): host's current workspace root. Windows: keep root short; cache paths add ~150 chars vs 260-char limit. Caller names record folder → `.hash-record/` sits there instead; manifest paths stay workspace-relative.
 
 ## Footguns
 
