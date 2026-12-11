@@ -40,6 +40,7 @@ While it works:
 Don't poll.
 Expected news, none: ask once. `notify_when_idle`, where `SendMessage` offers it, tells when it next stops. No answer: tell user.
 Stuck on permission prompt: ask user open that session, answer.
+Send refused for trust approval (usual after app restart): ask user once to open that session and tell it to message you. Send what waited when it does.
 Question: decide if user intent settles it; else ask user.
 Tell user only what matters: started, ready, blocked, done.
 
