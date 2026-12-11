@@ -19,6 +19,8 @@ Follow `dispatch` skill. See `../dispatch/SKILL.md`.
 Should return: `CLEAN: <path>` | `PASS: <path>` | `NEEDS_REVISION: <path>` | `FAIL: <path>` | `ERROR: <reason>`
 If returns `ERROR: <reason>` -> stop, surface reason.
 
+Fast-cheap run reports findings (cached report too) → challenge them (`../dispatch/SKILL.md`, Challenge) before reporting or fixing.
+
 On Result:
 `CLEAN: <report_path>` -> audit clean, no findings; done.
 `PASS: <report_path>` -> non-blocking findings only; done.

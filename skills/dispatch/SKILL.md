@@ -97,6 +97,9 @@ If the requested model is not available: stop and inform the caller; suggest an 
 Return:
 Return (passthrough) sub-agent output to caller. If you need the result, wait for the completion notice before answering.
 
+Challenge:
+Haiku-class audit, review, verify or critique that reports findings → before reporting, fixing or gating on them, read and follow `challenge.md` (this folder).
+
 Concurrency:
 When dispatching multiple instructions simultaneously, default max concurrent = 3. Use a rolling window: start up to 3, then as each returns dispatch the next pending instruction. Only exceed 3 if instructed by the caller.
 

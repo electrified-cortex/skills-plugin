@@ -29,6 +29,8 @@ Follow dispatch skill. See `../dispatch/SKILL.md`.
 
 Returns: `Pass: <abs-path>` | `Pass with Findings: <abs-path>` | `Fail: <abs-path>` | `ERROR: <reason>`
 
+Fast-cheap run reports findings (cached report too) → challenge them (`../dispatch/SKILL.md`, Challenge) before reporting or fixing.
+
 ## Result
 
 If `ERROR:` stop here and return the result to the caller.

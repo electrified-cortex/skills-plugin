@@ -13,6 +13,8 @@ Write a plan, in order, with enough detail that another agent could execute it.
 
 Dispatch a scope-isolated sub-agent (background preferred) via the `dispatch` skill. Load `audit.txt` as its instructions; pass the plan as input. The sub-agent returns PASS / NEEDS-REVISION / FAIL. Address findings and re-dispatch if NEEDS-REVISION; cap revisions around 3 and escalate if it won't converge.
 
+Auditor ran haiku-class → challenge its findings first (`dispatch` skill, Challenge). Same for the verifier in step 4.
+
 ## 3. Implement
 
 Execute the plan. Inline (host) for small changes; dispatch a sub-agent for larger ones (the plan is the brief).

@@ -35,6 +35,8 @@ Branch on stdout (last line):
 `PASS: <report_path>` -> `done.`
 `ERROR: <reason>` -> surface stdout, stop.
 `MISS: <abs-path>` -> executor failed to write report; surface `ERROR: executor did not write report at <report_path>`, stop.
+Fast-cheap pass with `PASS`/`FAIL`/`NEEDS_REVISION` findings (cached report too) → challenge them (`../dispatch/SKILL.md`, Challenge) before reporting or fixing.
+
 `FAIL: <report_path>` or `NEEDS_REVISION: <report_path>` -> surface stdout, append:
 
    ```text

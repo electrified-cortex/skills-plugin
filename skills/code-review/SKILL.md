@@ -35,6 +35,8 @@ Substantive pass:
 Follow dispatch skill. See `../dispatch/SKILL.md`
 Should return: JSON findings report `{tier, pass_index, verdict, findings[], failure_reason?}`
 
+Fast-cheap findings (cached too) with no substantive pass to follow, single-adversary included → challenge them (`../dispatch/SKILL.md`, Challenge); every one rejected → run substantive. Substantive pass still gets `prior_findings` unmodified.
+
 Inputs:
 
 `change_set` (required): inline unified diff, absolute file path list, or git ref/range (refs require shell access in dispatched agent).

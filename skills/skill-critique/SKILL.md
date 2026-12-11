@@ -40,6 +40,8 @@ Post-execute: run the result call again, same args, to register the report in th
 Returns (last line of stdout):
 `CRITIQUE: <READY|BORDERLINE|ITERATE> | <dim>=<v> <dim>=<v> ... robustness=<n> decomposition=<v>` (one token per dimension plus decomposition verdict, headline first; soft dimensions emit a 0–5 score, efficiency emits a raw count) or `ERROR: <reason>`.
 
+Fast-cheap run reports findings (cached report too) → challenge them (`../dispatch/SKILL.md`, Challenge) before reporting or fixing. Merge run: challenge the merged report once.
+
 `ITERATE` → load `../dispatch/SKILL.md`, dispatch a `standard`-tier agent to apply the report's refinements, re-run this critique with the same tier input. Repeat until `READY` (or `BORDERLINE` accepted); a final pass at `standard` or `deep` is the caller's choice.
 `ERROR: <reason>` → surface stdout, stop.
 
