@@ -77,7 +77,7 @@ When `CONFLICT` or `UNCLEAR` answered, yes or no, write one entry stating what n
 
 Look under other topics too: contradiction there is conflict as well. Never fold two quotes into one statement.
 
-Tool refuses second entry on topic until you say `supersedes:` or `alongside: yes`. Pick by rows above.
+Tool refuses entry (`note` apart) while its topic holds standing entry (notes apart) that `supersedes:` does not name, unless you add `alongside: yes`. Pick by rows above.
 
 Clarity:
 
@@ -105,6 +105,7 @@ EOF
 ```
 
 Tool refuses line with no id, or citing replaced entry. Headings exempt. One bracket per id, `[0003] [0004]`. Nothing open → leave that part out.
+What you pass replaces whole file: always pass full summary. Run `summary` as own command, after you saw result of every `add`: each recorded, or reported to host as not recorded.
 
 Reply:
 
@@ -133,7 +134,7 @@ For `ask: <question>`: run `find` (try other words) and `show`; answer with id, 
 
 brief:
 
-Give `summary.md`, then everything that is open.
+Give `summary.md`, then every entry under `# Open` heading of `canon.md`, whether or not summary names it. No such heading: nothing open.
 
 Rules:
 
