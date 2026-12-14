@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-labelledby="t d">
+  <title id="t">Scribe: decisions get written down on their own, so nobody settles them twice</title>
+  <desc id="d">Things said by you and your agents flow into a Scribe, which writes them to three files: what holds now, everything ever said, and a plain summary. When new words differ from an earlier decision the Scribe asks before changing it. It starts on its own, survives compaction, and keeps settled points settled. The image adapts to light and dark mode.</desc>
+  <style>
+    :root {
+      --bg1: #f8fafc; --bg2: #e3e9ff;
+      --title: #0f172a; --sub: #475569; --cap: #5b6b82;
+      --line: #64748b; --deco: #c7d2fe;
+      --tile: #ffffff; --tile-s: #94a3b8; --ink: #1e293b;
+      --ask: #fff7e6; --ask-s: #b45309; --ask-t: #7c3d06;
+      --hex1: #2dd4bf; --hex2: #0f766e; --hex-s: #0f766e; --pill: #0f766e; --acc: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg1: #0b1020; --bg2: #1b1740;
+        --title: #f8fafc; --sub: #b4c2da; --cap: #93a4c4;
+        --line: #7c8aa5; --deco: #334155;
+        --tile: #1e293b; --tile-s: #52627c; --ink: #e2e8f0;
+        --ask: #3a2a0b; --ask-s: #f59e0b; --ask-t: #fde9b5;
+        --hex1: #2dd4bf; --hex2: #0f766e; --hex-s: #5eead4; --pill: #0f766e; --acc: #5eead4;
+      }
+    }
+    .s-bg1 { stop-color: var(--bg1); } .s-bg2 { stop-color: var(--bg2); }
+    .s-hex1 { stop-color: var(--hex1); } .s-hex2 { stop-color: var(--hex2); }
+    .font { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .title { fill: var(--title); } .sub { fill: var(--sub); } .cap { fill: var(--cap); }
+    .ink { fill: var(--ink); } .acc { fill: var(--acc); }
+    .flow { fill: none; stroke: var(--line); stroke-width: 2; }
+    .arrowhead { fill: var(--line); }
+    .deco { fill: none; stroke: var(--deco); stroke-width: 1.5; opacity: 0.7; }
+    .tile { fill: var(--tile); stroke: var(--tile-s); stroke-width: 1.5; }
+    .ask { fill: var(--ask); stroke: var(--ask-s); stroke-width: 2; }
+    .ask-t { fill: var(--ask-t); }
+    .ask-flow { fill: none; stroke: var(--ask-s); stroke-width: 2; stroke-dasharray: 6 5; }
+    .ask-head { fill: var(--ask-s); }
+    .hex { stroke: var(--hex-s); stroke-width: 2.5; }
+    .pill { fill: var(--pill); }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="s-bg1"/>
+      <stop offset="1" class="s-bg2"/>
+    </linearGradient>
+    <linearGradient id="hexbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="s-hex1"/>
+      <stop offset="1" class="s-hex2"/>
+    </linearGradient>
+    <polygon id="hexS" points="34,0 17,29.4 -17,29.4 -34,0 -17,-29.4 17,-29.4"/>
+    <polygon id="hexA" points="72,0 36,62.4 -36,62.4 -72,0 -36,-62.4 36,-62.4"/>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="ask-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ask-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="450" rx="18" fill="url(#bg)"/>
+
+  <g class="deco">
+    <g transform="translate(1110,56) scale(2)"><use href="#hexS"/></g>
+    <g transform="translate(1056,30) scale(1.1)"><use href="#hexS"/></g>
+    <g transform="translate(1166,108) scale(1.1)"><use href="#hexS"/></g>
+  </g>
+
+  <text class="font title" x="60" y="80" font-size="60" font-weight="700">Scribe</text>
+  <rect class="pill" x="256" y="42" width="138" height="38" rx="19"/>
+  <text class="font" x="325" y="68" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">automatic</text>
+  <text class="font sub" x="62" y="115" font-size="21">Decisions get written down on their own, so nobody settles them twice.</text>
+
+  <text class="font cap" x="60" y="152" font-size="13">you and your agents just talk</text>
+  <g>
+    <rect class="tile" x="60" y="162" width="262" height="40" rx="12"/>
+    <rect class="tile" x="60" y="212" width="262" height="40" rx="12"/>
+    <rect class="tile" x="60" y="262" width="262" height="40" rx="12"/>
+    <g class="font ink" font-size="15">
+      <text x="76" y="187">“We ship Monday.”</text>
+      <text x="76" y="237">“Checked: the tag needs a v.”</text>
+      <text x="76" y="287">“Tuesday, then.”</text>
+    </g>
+  </g>
+
+  <g class="flow" marker-end="url(#arr)">
+    <path d="M322,182 C390,182 390,228 444,228"/>
+    <path d="M322,232 C380,232 390,232 444,232"/>
+    <path d="M322,282 C390,282 390,236 444,236"/>
+  </g>
+
+  <use class="hex" href="#hexA" x="520" y="232" fill="url(#hexbg)"/>
+  <g class="font" text-anchor="middle" fill="#ffffff">
+    <text x="520" y="232" font-size="24" font-weight="700">Scribe</text>
+    <text x="520" y="254" font-size="13">writes as you go</text>
+  </g>
+
+  <path class="ask-flow" d="M520,296 L520,316" marker-end="url(#ask-arr)"/>
+  <rect class="ask" x="372" y="318" width="296" height="38" rx="19"/>
+  <text class="font ask-t" x="520" y="342" text-anchor="middle" font-size="15" font-weight="600">“You said Monday. Changing it?”</text>
+  <path class="ask-flow" d="M372,337 C280,337 200,336 191,306" marker-end="url(#ask-arr)"/>
+
+  <g class="flow" marker-end="url(#arr)">
+    <path d="M594,228 C680,228 690,185 756,185"/>
+    <path d="M594,232 C660,232 690,247 756,247"/>
+    <path d="M594,236 C680,236 690,309 756,309"/>
+  </g>
+
+  <text class="font cap" x="762" y="152" font-size="13">files any later session can read</text>
+  <g>
+    <rect class="tile" x="762" y="162" width="378" height="48" rx="10"/>
+    <rect class="tile" x="762" y="224" width="378" height="48" rx="10"/>
+    <rect class="tile" x="762" y="286" width="378" height="48" rx="10"/>
+    <g class="font" font-size="16">
+      <text class="ink" x="780" y="192"><tspan font-weight="700">canon</tspan>  what holds now</text>
+      <text class="ink" x="780" y="254"><tspan font-weight="700">record</tspan>  everything, replaced items marked</text>
+      <text class="ink" x="780" y="316"><tspan font-weight="700">summary</tspan>  where things stand, in plain words</text>
+    </g>
+  </g>
+
+  <g>
+    <rect class="tile" x="60" y="372" width="258" height="58" rx="12"/>
+    <rect class="tile" x="334" y="372" width="258" height="58" rx="12"/>
+    <rect class="tile" x="608" y="372" width="258" height="58" rx="12"/>
+    <rect class="tile" x="882" y="372" width="258" height="58" rx="12"/>
+    <g class="font acc" font-size="16" font-weight="700" text-anchor="middle">
+      <text x="189" y="397">Starts on its own</text>
+      <text x="463" y="397">Asks, never assumes</text>
+      <text x="737" y="397">Survives compaction</text>
+      <text x="1011" y="397">Decide once</text>
+    </g>
+    <g class="font cap" font-size="13" text-anchor="middle">
+      <text x="189" y="418">no command when work runs long</text>
+      <text x="463" y="418">your decisions stay yours</text>
+      <text x="737" y="418">a new Scribe reads the files</text>
+      <text x="1011" y="418">settled points stay settled</text>
+    </g>
+  </g>
+</svg>
