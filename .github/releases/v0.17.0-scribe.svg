@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-labelledby="t d">
+  <title id="t">Scribe 0.17: quiet until something conflicts</title>
+  <desc id="d">What you and your agents decide goes to the Scribe, which silently keeps a record and a canon. It speaks up only when something conflicts or is still open. The image adapts to light and dark mode.</desc>
+  <style>
+    :root {
+      --bg1: #f8fafc; --bg2: #e3e9ff;
+      --title: #0f172a; --sub: #475569; --cap: #5b6b82;
+      --line: #64748b; --deco: #c7d2fe;
+      --tile: #ffffff; --tile-s: #94a3b8; --ink: #1e293b;
+      --ask: #fff7e6; --ask-s: #b45309; --ask-t: #7c3d06;
+      --hex1: #2dd4bf; --hex2: #0f766e; --hex-s: #0f766e; --pill: #0f766e; --acc: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg1: #0b1020; --bg2: #1b1740;
+        --title: #f8fafc; --sub: #b4c2da; --cap: #93a4c4;
+        --line: #7c8aa5; --deco: #334155;
+        --tile: #1e293b; --tile-s: #52627c; --ink: #e2e8f0;
+        --ask: #3a2a0b; --ask-s: #f59e0b; --ask-t: #fde9b5;
+        --hex1: #2dd4bf; --hex2: #0f766e; --hex-s: #5eead4; --pill: #0f766e; --acc: #5eead4;
+      }
+    }
+    .s-bg1 { stop-color: var(--bg1); } .s-bg2 { stop-color: var(--bg2); }
+    .s-hex1 { stop-color: var(--hex1); } .s-hex2 { stop-color: var(--hex2); }
+    .font { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .title { fill: var(--title); } .sub { fill: var(--sub); } .cap { fill: var(--cap); }
+    .ink { fill: var(--ink); } .acc { fill: var(--acc); }
+    .flow { fill: none; stroke: var(--line); stroke-width: 2; }
+    .arrowhead { fill: var(--line); }
+    .deco { fill: none; stroke: var(--deco); stroke-width: 1.5; opacity: 0.7; }
+    .tile { fill: var(--tile); stroke: var(--tile-s); stroke-width: 1.5; }
+    .ask { fill: var(--ask); stroke: var(--ask-s); stroke-width: 2; }
+    .ask-t { fill: var(--ask-t); }
+    .ask-flow { fill: none; stroke: var(--ask-s); stroke-width: 2; stroke-dasharray: 6 5; }
+    .ask-head { fill: var(--ask-s); }
+    .hex { stroke: var(--hex-s); stroke-width: 2.5; }
+    .pill { fill: var(--pill); }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-bg1"/><stop offset="1" class="s-bg2"/></linearGradient>
+    <linearGradient id="hexbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-hex1"/><stop offset="1" class="s-hex2"/></linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ask-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ask-head" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect width="1200" height="450" rx="18" fill="url(#bg)"/>
+  <g class="font">
+    <text x="60" y="84" class="title" font-size="52" font-weight="700">Scribe</text>
+    <text x="232" y="84" class="sub" font-size="26">quiet until something conflicts</text>
+
+    <rect class="tile" x="70" y="185" width="270" height="110" rx="14"/>
+    <text x="205" y="233" text-anchor="middle" class="ink" font-size="24" font-weight="600">You decide</text>
+    <text x="205" y="265" text-anchor="middle" class="cap" font-size="18">and so do your agents</text>
+
+    <path class="flow" d="M345,240 H478" marker-end="url(#arr)"/>
+    <polygon class="hex" fill="url(#hexbg)" points="648,240 599,325 501,325 452,240 501,155 599,155" transform="translate(32,0)"/>
+    <text x="582" y="237" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="700">Scribe</text>
+    <text x="582" y="266" text-anchor="middle" fill="#ffffff" font-size="17">says only "ok"</text>
+
+    <path class="flow" d="M686,215 C750,195 760,170 818,165" marker-end="url(#arr)"/>
+    <path class="flow" d="M686,265 C750,285 760,310 818,315" marker-end="url(#arr)"/>
+    <rect class="tile" x="825" y="122" width="305" height="86" rx="14"/>
+    <text x="977" y="160" text-anchor="middle" class="ink" font-size="23" font-weight="600">record.md</text>
+    <text x="977" y="188" text-anchor="middle" class="cap" font-size="17">everything told, only added to</text>
+    <rect class="tile" x="825" y="272" width="305" height="86" rx="14"/>
+    <text x="977" y="310" text-anchor="middle" class="ink" font-size="23" font-weight="600">canon.md</text>
+    <text x="977" y="338" text-anchor="middle" class="cap" font-size="17">what holds now, and what is open</text>
+
+    <path class="ask-flow" d="M560,332 C540,410 240,420 205,302" marker-end="url(#ask-arr)"/>
+    <rect class="ask" x="250" y="368" width="420" height="52" rx="26"/>
+    <text x="460" y="401" text-anchor="middle" class="ask-t" font-size="19">"You said Monday, now Tuesday. Which holds?"</text>
+    <text x="1130" y="420" text-anchor="end" class="acc" font-size="18" font-weight="600">No script. Two plain files.</text>
+  </g>
+</svg>
