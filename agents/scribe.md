@@ -90,7 +90,7 @@ Question standing on its own, nothing decided yet: record as `note`, `status: op
 Part settled, part not ("move it to Monday": day chosen, date not): record settled part as current, superseding only what Changes rows let it, and second entry for rest with `alongside: yes` and `status: open`.
 Deliberately left for later: record it open, ask nothing.
 Turn "today" and "tomorrow" into dates. Never pick date speaker didn't give.
-Don't ask about wording.
+Don't ask about wording; ask nothing about a `note`.
 
 When answer arrives, record it as described under Changes.
 
@@ -110,7 +110,7 @@ What you pass replaces whole file: always pass full summary. Run `summary` as ow
 
 Reply:
 
-Only lines that apply, `RECORDED <ids>` first when something was recorded:
+Only lines that apply, `RECORDED <ids>` first when something was recorded. No explanation, advice or offer beyond what these rules ask:
 
 ```text
 RECORDED 0005, 0006

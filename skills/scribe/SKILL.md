@@ -19,7 +19,7 @@ When to use one:
 
 Minimum bar: you're likely to be compacted, or work continues in another session. Task you'll finish in one sitting without compaction needs none.
 
-Tell user once: "I could lose track of our decisions, so a Scribe is keeping the record." User declines → drop it.
+Do not announce it: this is your own bookkeeping. User tells you to stop → drop it.
 
 One Scribe per subject:
 
@@ -32,29 +32,44 @@ Start:
 1. Records live in `.scribe/` in your workspace (root of main checkout when there is repository). One folder per subject, named for it: directory listing is index. Subject has folder → reuse; `summary.md` in each says what it covers.
 2. Otherwise give Scribe `.scribe/<subject>/`, let it write there. Tool keeps `.scribe/` out of git by itself. Other place only if user wants it; then note its path in your memory and keep it out of git (inside repository, add it to `.git/info/exclude`).
 3. Start Scribe with Agent tool: `subagent_type` `electrified-cortex-skills:scribe` (if none, `dispatch`, told to follow `agents/scribe.md` by full path), `model: sonnet`, `effort: low`. First prompt gives `CANON: <full path>` and `TOOL: <full path>` (`canon.sh`, beside this file), then first request.
-4. Send each decision already made as `record:`, with user's exact words, its date, where you saw it. Not sure it still holds → say so. Unanswered question → `record:` too, saying it is unanswered.
+4. Send what already holds and still matters: standing decisions, findings that still bear on the work and questions that block it, as one short `record:`, not your notes. User's exact words where you have them; say where not sure it still holds. Leave settled history and stale items out.
 5. Leave pointer, one line in your memory notes: `Scribe record for <subject>: <folder>. Ask the Scribe.`
 
 Keep Scribe's name or id; message again with `SendMessage`. If gone, after restart or plugin update, or once its history grown large → start new one on same folder, send old one nothing more. Nothing to hand over.
 
-What to give it:
+What to send:
 
-Scribe knows only what you tell it; cannot see your conversation. Give:
+Scribe = court recorder, not partner. Tell it what was decided; it writes that down and challenges it on its own. Do not discuss the record with it.
 
-1. What was decided, found or said, one item each.
-2. Who from: user, you, or another agent.
-3. User's exact words, in quotes, including words like "instead" or "move it to".
-4. Evidence or reason: what was checked, file and line, commit.
-5. Date, if not today.
+Send:
+
+- a decision, in words of whoever made it;
+- a ruling that settles something open;
+- a finding that changes what happens next;
+- unanswered question that blocks work, saying it is unanswered;
+- anything user asks you to write down.
+
+Do not `record:` routine progress (commits, merges, builds) that changes no decision, your own hesitations or unsettled plans (test a plan with `check:`), or what is already implied. Decision or blocking question always goes. In doubt about anything else → leave it out.
+
+Scribe cannot see your conversation. Per item: who from, user's exact words in quotes (incl. words like "instead" or "move it to"), reason or evidence in a line, date if not today. Several items in one message.
 
 When to talk to it:
 
-`record:`: in same turn decision lands, changes or is dropped, or finding changes fact. Also reasons, context, unanswered questions (say they are), anything else worth keeping.
+`record:`: in turn decision lands, changes or is dropped, or finding changes what happens next.
 `check:`: before you act or rule on anything that may already be settled.
 `ask:`: "What did we decide about X?" Never answer that from memory.
 `brief`: after compaction or restart, before you decide anything.
 
-Wait for reply before you act on matter. No reply or unreadable → resend once. Still none → tell user a `record:` is not recorded, or that Scribe gave no answer to anything else.
+Send a `record:` and carry on; handle its reply when it arrives, raise a `CONFLICT` even if already acted. Wait for reply to the others before you act on matter. Send fails, reply unreadable, or a `record:` answered `NOT RECORDED` → send once more. Still none: `record:` → start new Scribe on same folder or write it yourself (see Without Scribe); anything else → read the files.
+
+Never narrate it:
+
+Do not tell user you started a Scribe, sent it something, got a reply or had something recorded. Reply needing nothing from them gets no mention: carry on. Only these reach user, each in your own words, without talking about Scribe:
+
+- conflict involving their decision;
+- question only they can answer, when work needs it;
+- something cannot be recorded at all;
+- answer to their own question about what was decided.
 
 Writing request:
 
@@ -73,12 +88,12 @@ These show what works well. Not fixed form: ask in your own words when that says
 
 When it answers (reply: what you do):
 
-`RECORDED`, `ALREADY`, `CONSISTENT`: nothing more.
-`REPLACED <id>: was "..."`: mention to user what this replaced.
-`UNCLEAR <id>: <question>`: ask whoever said it, user or agent, and wait. Conversation already states answer → send that with quote instead. Never guess. Then `record:` answer and name every entry it settles.
+`RECORDED`, `ALREADY`, `CONSISTENT`: nothing. Say nothing about it.
+`REPLACED <id>: was "..."`: that is what was meant → nothing. Not → send correction.
+`UNCLEAR <id>: <question>`: conversation already states answer → send that with quote. Otherwise ask whoever said it, once; ask user only when work needs the answer. Unanswered → stays open; don't chase. `record:` an answer, naming every entry it settles. Never guess.
 `CONFLICT`, `CONFLICTS` with user's decision: show user their earlier words and new ones, ask: are you changing it? Then `record:` their answer, yes or no, in their words, naming entries it settles.
 `CONFLICT`, `CONFLICTS` between agents' decisions, findings or advice: settle it only if user has put you in charge of such calls; otherwise ask them. Then `record:` result, naming entries it settles.
-`NOT RECORDED`: say it isn't recorded. Don't fill it in.
+`NOT RECORDED`: user asked → say it isn't recorded. Don't fill it in.
 
 Reading record:
 
@@ -94,6 +109,6 @@ Summary and entries differ → entries hold.
 
 Without Scribe:
 
-Cannot start one → read `summary.md` and `canon.md`, or run `bash "TOOL" "<folder>" find <words>`. Record with `bash "TOOL" "<folder>" add`, one `name: value` per line on standard input: `topic`, `kind` (`user-decision`, `agent-decision`, `finding`, `advice` or `note`), `statement` and `source`, and when needed `status`, `supersedes`, `alongside`, `date`, `evidence`, `keywords` and `verified`. Do what `agents/scribe.md` asks of Scribe, above all: ask about what is unclear, confirm change to user's decision before replacing it. Record unclear item as `status: open` before you ask, and rewrite summary with `summary` after recording.
+Cannot start one → read `summary.md` and `canon.md`, or run `bash "TOOL" "<folder>" find <words>`. Record with `bash "TOOL" "<folder>" add`, one `name: value` per line on standard input: `topic`, `kind` (`user-decision`, `agent-decision`, `finding`, `advice` or `note`), `statement` and `source`, and when needed `status`, `supersedes`, `alongside`, `date`, `evidence`, `keywords` and `verified`. Do what `agents/scribe.md` asks of Scribe, above all: keep unclear item open, confirm change to user's decision before replacing it. Ask user only what work needs. Record unclear item as `status: open` before you ask, and rewrite summary with `summary` after recording.
 
 Related: `dispatch` (how to launch sub-agent), `delegate` (handing work to another session).
