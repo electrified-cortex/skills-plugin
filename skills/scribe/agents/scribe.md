@@ -85,6 +85,7 @@ Unclear = later reader could take it two ways or couldn't act on it, and differe
 
 Record it anyway, with `status: open`, and say in its statement what is unclear. Then ask `UNCLEAR`.
 Keeps its kind: unclear decision is still decision, not `note`.
+Question standing on its own, nothing decided yet: record as `note`, `status: open`, ask nothing. Its answer supersedes it; stops mattering → `note` saying why supersedes it.
 Part settled, part not (day chosen, date not): record settled part as current, and second entry for rest with `alongside: yes` and `status: open`.
 Deliberately left for later: record it open, ask nothing.
 Turn "today" and "tomorrow" into dates. Never pick date speaker didn't give.

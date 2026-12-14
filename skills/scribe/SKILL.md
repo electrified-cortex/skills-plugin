@@ -32,7 +32,7 @@ Start:
 1. Records live in `.scribe/` in your workspace (root of main checkout when there is repository). One folder per subject, named for it: directory listing is index. Subject has folder → reuse; `summary.md` in each says what it covers.
 2. Otherwise give Scribe `.scribe/<subject>/`, let it write there. Tool keeps `.scribe/` out of git by itself. Other place only if user wants it; then note its path in your memory and keep it out of git (inside repository, add it to `.git/info/exclude`).
 3. Start Scribe with Agent tool: `subagent_type` `electrified-cortex-skills:scribe` (if none, `dispatch`, told to follow `agents/scribe.md` by full path), `model: sonnet`, `effort: low`. First prompt gives `CANON: <full path>` and `TOOL: <full path>` (`canon.sh`, beside this file), then first request.
-4. Send each decision already made as `record:`, with user's exact words, its date, where you saw it. Not sure it still holds → say so.
+4. Send each decision already made as `record:`, with user's exact words, its date, where you saw it. Not sure it still holds → say so. Unanswered question → `record:` too, saying it is unanswered.
 5. Leave pointer, one line in your memory notes: `Scribe record for <subject>: <folder>. Ask the Scribe.`
 
 Keep Scribe's name or id; message again with `SendMessage`. If gone, after restart or plugin update, or once its history grown large → start new one on same folder. Nothing to hand over.
@@ -49,7 +49,7 @@ Scribe knows only what you tell it; cannot see your conversation. Give:
 
 When to talk to it:
 
-`record:`: in same turn decision lands, changes or is dropped, or finding changes fact. Also reasons, context, anything else worth keeping.
+`record:`: in same turn decision lands, changes or is dropped, or finding changes fact. Also reasons, context, unanswered questions (say they are), anything else worth keeping.
 `check:`: before you act or rule on anything that may already be settled.
 `ask:`: "What did we decide about X?" Never answer that from memory.
 `brief`: after compaction or restart, before you decide anything.
