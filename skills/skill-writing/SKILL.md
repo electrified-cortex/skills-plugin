@@ -1,6 +1,6 @@
 ---
 name: skill-writing
-description: How to write skills. Decision tree for inline vs dispatch, structure, quality criteria. Triggers - write a skill, author SKILL.md, create new skill, draft skill file, implement skill spec.
+description: Use before creating or changing any skill, and never hand-write a SKILL.md without it. Spec first, then source, compression, audit and eval. Triggers - make a skill, turn this into a skill, we need a skill for this, new skill, add a skill, write a skill, change or improve a skill, fix a skill's triggers, edit SKILL.md, implement skill spec. Not for: only auditing a skill (skill-auditing).
 ---
 
 Create skills agents can discover, invoke, rely on.

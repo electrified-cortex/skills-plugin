@@ -72,6 +72,12 @@ When auditing a Product Requirements Document for structure, scope, and complete
 
 When writing a new Product Requirements Document.
 
+## scribe
+
+When long-running work is losing track of what was decided: a disposable Scribe sub-agent keeps the Canon.
+
+→ `scribe/SKILL.md`
+
 ## scout
 
 When read-only fact gathering (lookups, searches, sweeps, status checks, inventories) can go to a cheap Haiku investigator instead of the main session.
