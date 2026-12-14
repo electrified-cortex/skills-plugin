@@ -114,9 +114,9 @@ add() {
   if [ "$alongside" != yes ] && [ "$kind" != note ]; then
     clash=$(rows | awk -F '\t' -v t="$topic" -v old="$old " '$5 == t && $2 != "superseded" && $3 != "note" && index(old, " " $1 " ") == 0' | line)
     if [ -n "$clash" ]; then
-      echo "CONFLICT: nothing recorded. Topic '$topic' already holds:"
+      echo "CONFLICT: nothing recorded. Topic '$topic' holds entries this one does not replace:"
       echo "$clash"
-      echo "Replaces it: add 'supersedes: <id>'. Both hold: add 'alongside: yes'. Unsure: add 'alongside: yes' and 'status: open', then tell the host."
+      echo "Replaces them: name every one in 'supersedes:'. They still hold: add 'alongside: yes'. Unsure: add 'alongside: yes' and 'status: open', then tell the host."
       exit 3
     fi
   fi
