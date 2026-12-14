@@ -79,7 +79,7 @@ add() {
       statement) statement=$v ;;
       source) source=$v ;;
       status) status=$v ;;
-      verified) verified=$v ;;
+      verified) case $v in yes|no) verified=$v ;; *) die "verified must be yes or no" ;; esac ;;
       keywords) keywords=$v ;;
       supersedes) supersedes=$(printf '%s' "$v" | tr ',' ' ') ;;
       alongside) alongside=$v ;;
@@ -100,11 +100,13 @@ add() {
 
   old=
   for id in $supersedes; do
-    n=$((10#$id)) || die "bad id '$id'"
+    id=${id//[\[\]#]/}
+    case $id in ''|*[!0-9]*) die "bad id '$id': supersedes takes entry numbers" ;; esac
+    n=$((10#$id))
     f=$ENTRIES/$(printf '%04d' "$n").md
     [ -f "$f" ] || die "no entry $id"
     grep -q -E '^status: (current|open)' "$f" || die "entry $id is already superseded"
-    [ "$kind" != note ] || die "a note cannot supersede anything"
+    if [ "$kind" = note ] && ! { grep -q '^kind: note' "$f" && grep -q '^status: open' "$f"; }; then die "a note can only supersede an open note"; fi
     if [ "$kind" != user-decision ] && grep -q '^kind: user-decision' "$f"; then die "only a user-decision can supersede the user's decision $id"; fi
     old="$old $(printf '%04d' "$n")"
   done
