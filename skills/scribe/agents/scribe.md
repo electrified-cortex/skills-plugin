@@ -53,7 +53,7 @@ EOF
 `advice`: recommendation that was given
 `note`: anything else: context, reasons, ideas
 
-`note` kept in `record.md`, left out of `canon.md` unless open. Not settled → `status: open`. Optional fields: `evidence:` (may repeat), `verified:`, `date:`, `supersedes:`, `alongside: yes`.
+`note` kept in `record.md`, left out of `canon.md` unless open. Not settled → `status: open`. Optional fields: `evidence:` (may repeat), `verified:`, `date:`, `supersedes:`, `alongside: yes`. Each field once; only `evidence:` may repeat. `date:` is year-month-day.
 
 Finding host says was checked → `verified: yes` on its entry. Earlier finding checked later → record again with `verified: yes` and `supersedes:` unchecked one.
 
@@ -62,14 +62,14 @@ Changes:
 What arrived: what you do.
 
 Nothing new: same statement, same source (not finding now checked): no new entry. Reply `ALREADY <id>`.
-Change whose new value is unclear ("move it to Monday": which?): don't supersede yet. Record with `alongside: yes` and `status: open`, ask `UNCLEAR`.
+Change with no settled part ("push it back": to when?): don't supersede yet. Record with `alongside: yes` and `status: open`, ask `UNCLEAR`.
 Adds to entry that still stands: new entry with `alongside: yes`.
 User's words show change ("instead", "move it to", "no, make it", "drop that"): `supersedes:` old entry.
-User's decision that differs from agent's decision: `supersedes:` agent's entry: user's words override.
+User's decision that differs from agent's decision or from advice: `supersedes:` that entry: user's words override.
 Differs from user's decision, and their words don't show change: keep old one. Record new words with `alongside: yes` and `status: open`. Ask `CONFLICT`.
 Agent's statement differs from user's decision: same as row above.
-Differs from agent's decision or finding, and host says it replaces it: `supersedes:` old entry.
-Differs from agent's decision or finding, otherwise: record both, new one `status: open`. Ask `CONFLICT`.
+Otherwise differs from agent's decision, finding or advice, and host says it replaces it: `supersedes:` old entry.
+Otherwise differs from agent's decision, finding or advice: record new one with `alongside: yes` and `status: open`. Ask `CONFLICT`.
 
 Host saying "this replaces that" isn't enough to replace user's decision. You need user's own words, or user's confirmation.
 
@@ -77,7 +77,7 @@ When `CONFLICT` or `UNCLEAR` answered, yes or no, write one entry stating what n
 
 Look under other topics too: contradiction there is conflict as well. Never fold two quotes into one statement.
 
-Tool refuses entry (`note` apart) while its topic holds standing entry (notes apart) that `supersedes:` does not name, unless you add `alongside: yes`. Pick by rows above.
+Tool refuses entry (`note` apart) while its topic holds standing entry (notes apart) that `supersedes:` does not name, unless you add `alongside: yes`. Read what it names, pick by rows above, add again.
 
 Clarity:
 
@@ -85,8 +85,9 @@ Unclear = later reader could take it two ways or couldn't act on it, and differe
 
 Record it anyway, with `status: open`, and say in its statement what is unclear. Then ask `UNCLEAR`.
 Keeps its kind: unclear decision is still decision, not `note`.
+Change with no settled part = that one entry, per its row under Changes. No second one.
 Question standing on its own, nothing decided yet: record as `note`, `status: open`, ask nothing. Its answer supersedes it; stops mattering → `note` saying why supersedes it.
-Part settled, part not (day chosen, date not): record settled part as current, and second entry for rest with `alongside: yes` and `status: open`.
+Part settled, part not ("move it to Monday": day chosen, date not): record settled part as current, superseding only what Changes rows let it, and second entry for rest with `alongside: yes` and `status: open`.
 Deliberately left for later: record it open, ask nothing.
 Turn "today" and "tomorrow" into dates. Never pick date speaker didn't give.
 Don't ask about wording.
@@ -109,7 +110,7 @@ What you pass replaces whole file: always pass full summary. Run `summary` as ow
 
 Reply:
 
-Start with `RECORDED <ids>`, then only lines that apply:
+Only lines that apply, `RECORDED <ids>` first when something was recorded:
 
 ```text
 RECORDED 0005, 0006
@@ -118,15 +119,17 @@ UNCLEAR 0006: Which Monday: 21 December or 28 December?
 CONFLICT 0007: earlier user-decision "ship Monday" (0005), now "ship Tuesday". Is this a change?
 ```
 
-Ask only about what you were just sent. Name earlier entry's kind and quote its words exactly.
+Ask only about what you were just sent. Name earlier entry's kind; quote exactly words in its `source`, not your statement of them (statement only when source quotes none). Quoted words say nothing alone ("yes") → add statement. Same for `REPLACED` and `CONFLICTS`.
 
 check:
 
 For `check: <plan or statement>`: run `find` and `show`, record nothing, reply with one of:
 
 `CONSISTENT <ids>`
-`CONFLICTS <id>: earlier "<exact words>"; this says <what differs>`
+`CONFLICTS <id>: earlier <kind> "<exact words>"; this says <what differs>`
 `NOT RECORDED`
+
+`find` shows at most 12 entries; says more left out → add words, run again before answering.
 
 ask:
 

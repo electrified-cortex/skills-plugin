@@ -8,8 +8,27 @@ export LC_ALL=C
 die() { echo "ERROR: $*" >&2; exit 1; }
 
 [ $# -ge 2 ] || die "usage: canon.sh <canon-dir> add|find|show|topics|summary|build"
-DIR=${1//\\//}; DIR=${DIR%/}; CMD=$2; shift 2
+DIR=${1//\\//}; CMD=$2; shift 2
+while [[ $DIR == */ ]]; do DIR=${DIR%/}; done
+[ -n "$DIR" ] || die "canon-dir is empty"
 ENTRIES=$DIR/entries
+
+num() { # id as written (3, 0003, [0003], #3) -> 0003
+  local id=${1//[\[\]#]/}
+  case $id in ''|*[!0-9]*) return 1 ;; esac
+  [ ${#id} -le 9 ] || return 1
+  printf '%04d' $((10#$id))
+}
+
+slug() { # text, extra bytes to keep -> topic name
+  printf '%s' "$1" | tr -cs "a-z0-9$2" '-' | sed 's/^-//; s/-$//'
+}
+# Latin-1 and general punctuation in UTF-8: separators in a topic, not letters.
+PUNCT1=$(printf '\302[\200-\277]') PUNCT2=$(printf '\342\200[\200-\277]')
+
+front() { # file -> its front-matter lines only; evidence never counts
+  awk '{ sub(/\r$/, "") } $0 == "---" { if (++n == 2) exit; next } n == 1' "$1"
+}
 
 # one line per entry: id status kind date topic statement source verified keywords evidence supersedes superseded-by
 rows() {
@@ -20,7 +39,7 @@ rows() {
     }
     FNR == 1 { emit(); seen = 1; fence = 0; ev = ""; split("", f) }
     { sub(/\r$/, "") }
-    $0 == "---" { fence++; next }
+    $0 == "---" && fence < 2 { fence++; next }
     fence == 1 { p = index($0, ":"); if (p) { v = substr($0, p + 1); sub(/^ /, "", v); f[substr($0, 1, p - 1)] = v }; next }
     fence > 1 && NF { ev = ev (ev == "" ? "" : " | ") $0 }
     END { emit() }
@@ -40,7 +59,7 @@ build() {
     for st in current open; do
       [ "$st" = open ] && rows | cut -f2 | grep -qx open && { echo; echo "# Open"; }
       rows | awk -F '\t' -v st="$st" '$2 == st && ($3 != "note" || st == "open")' | sort -t "$(printf '\t')" -k5,5 -k1,1 | awk -F '\t' '
-        $5 != t { t = $5; printf "\n## %s\n\n", t }
+        ($5 "") != (t "") { t = $5; printf "\n## %s\n\n", t }
         { printf "- [%s] %s (%s, %s%s; source: %s)\n", $1, $6, $3, $4, ($8 == "no" && $3 == "finding" ? ", unverified" : ""), $7 }'
     done
   } > "$DIR/canon.md"
@@ -68,13 +87,21 @@ set_field() { # file key value
 }
 
 add() {
-  topic= kind= statement= source= status=current verified=no keywords= supersedes= alongside= day= evidence=
+  topic= legacy= kind= statement= source= status=current verified=no keywords= supersedes= alongside= day= evidence= seen=" "
   while IFS= read -r l || [ -n "$l" ]; do
     l=${l%$'\r'}; l=${l//$'\t'/ }
-    [ -n "$l" ] || continue
+    [[ $l == *[![:space:]]* ]] || continue
+    [[ $l == *:* ]] || die "not a 'name: value' line: $l"
     k=${l%%:*}; v=${l#*:}; v=${v# }
+    if [ "$k" != evidence ]; then
+      v=${v#"${v%%[![:space:]]*}"}; v=${v%"${v##*[![:space:]]}"}
+      case $seen in *" $k "*) die "field '$k' given twice; only evidence repeats" ;; esac
+      seen="$seen$k "
+    fi
     case $k in
-      topic) topic=$(printf '%s' "$v" | tr 'A-Z' 'a-z' | tr -cs 'a-z0-9' '-' | sed 's/^-//; s/-$//') ;;
+      topic) v=$(printf '%s' "$v" | tr 'A-Z' 'a-z')
+        legacy=$(slug "$v" '') # the name older records used, so conflicts with them are still met
+        topic=$(slug "$(printf '%s' "$v" | sed "s/\([a-z]\)++/\1pp/g; s/\([a-z]\)#/\1sharp/g; s/$PUNCT1/-/g; s/$PUNCT2/-/g")" '\200-\377') ;;
       kind) kind=$v ;;
       statement) statement=$v ;;
       source) source=$v ;;
@@ -82,37 +109,39 @@ add() {
       verified) case $v in yes|no) verified=$v ;; *) die "verified must be yes or no" ;; esac ;;
       keywords) keywords=$v ;;
       supersedes) supersedes=$(printf '%s' "$v" | tr ',' ' ') ;;
-      alongside) alongside=$v ;;
+      alongside) case $v in yes|no|'') alongside=$v ;; *) die "alongside must be yes" ;; esac ;;
       date) day=$v ;;
       evidence) evidence="$evidence$v"$'\n' ;;
       *) die "unknown field '$k'. Fields: topic kind statement source status verified keywords supersedes alongside date evidence" ;;
     esac
   done
-  [ -n "$topic" ] || die "topic is required"
+  [ -n "$topic" ] || die "topic is required, with at least one letter or digit"
   [ -n "$statement" ] || die "statement is required (one line)"
   [ -n "$source" ] || die "source is required"
   case $kind in user-decision|agent-decision|finding|advice|note) ;; *) die "kind must be user-decision, agent-decision, finding, advice or note" ;; esac
   case $status in current|open) ;; *) die "status must be current or open" ;; esac
   if [ "$kind" = user-decision ]; then
-    case $source in *'"'*|no-quote*) ;; *) die "a user-decision source needs the user's exact words in double quotes, or starts with 'no-quote'" ;; esac
+    case $source in *'"'?*'"'*|*'“'?*'”'*|no-quote*) ;; *) die "a user-decision source needs the user's exact words in double quotes, or starts with 'no-quote'" ;; esac
   fi
   [ -n "$day" ] || day=$(date +%F)
+  [[ $day =~ ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$ ]] || die "date must be written year-month-day, like 2026-03-09"
 
   old=
-  for id in $supersedes; do
-    id=${id//[\[\]#]/}
-    case $id in ''|*[!0-9]*) die "bad id '$id': supersedes takes entry numbers" ;; esac
-    n=$((10#$id))
-    f=$ENTRIES/$(printf '%04d' "$n").md
+  read -r -a ids <<< "$supersedes"
+  for id in ${ids[@]+"${ids[@]}"}; do
+    n=$(num "$id") || die "bad id '$id': supersedes takes entry numbers"
+    case "$old " in *" $n "*) continue ;; esac
+    f=$ENTRIES/$n.md
     [ -f "$f" ] || die "no entry $id"
-    grep -q -E '^status: (current|open)' "$f" || die "entry $id is already superseded"
-    if [ "$kind" = note ] && ! { grep -q '^kind: note' "$f" && grep -q '^status: open' "$f"; }; then die "a note can only supersede an open note"; fi
-    if [ "$kind" != user-decision ] && grep -q '^kind: user-decision' "$f"; then die "only a user-decision can supersede the user's decision $id"; fi
-    old="$old $(printf '%04d' "$n")"
+    fm=$(front "$f")
+    grep -q -E '^status: (current|open)$' <<< "$fm" || die "entry $id is already superseded"
+    if [ "$kind" = note ] && ! { grep -q '^kind: note$' <<< "$fm" && grep -q '^status: open$' <<< "$fm"; }; then die "a note can only supersede an open note"; fi
+    if [ "$kind" != user-decision ] && grep -q '^kind: user-decision$' <<< "$fm"; then die "only a user-decision can supersede the user's decision $id"; fi
+    old="$old $n"
   done
 
   if [ "$alongside" != yes ] && [ "$kind" != note ]; then
-    clash=$(rows | awk -F '\t' -v t="$topic" -v old="$old " '$5 == t && $2 != "superseded" && $3 != "note" && index(old, " " $1 " ") == 0' | line)
+    clash=$(rows | awk -F '\t' -v t="$topic" -v was="$legacy" -v old="$old " '(($5 "") == (t "") || (was != "" && ($5 "") == (was ""))) && $2 != "superseded" && $3 != "note" && index(old, " " $1 " ") == 0' | line)
     if [ -n "$clash" ]; then
       echo "CONFLICT: nothing recorded. Topic '$topic' holds entries this one does not replace:"
       echo "$clash"
@@ -122,9 +151,11 @@ add() {
   fi
 
   mkdir -p "$ENTRIES"
-  base=${DIR%/*}
-  case $base in .scribe|*/.scribe) [ -f "$base/.gitignore" ] || echo '*' > "$base/.gitignore" ;; esac
-  last=$(ls "$ENTRIES" 2>/dev/null | sed -n 's/^\([0-9]*\)\.md$/\1/p' | sort | tail -1)
+  d=$DIR/
+  base=
+  case $d in .scribe/*) base=.scribe ;; */.scribe/*) base=${d%%/.scribe/*}/.scribe ;; esac
+  [ -z "$base" ] || [ -f "$base/.gitignore" ] || echo '*' > "$base/.gitignore"
+  last=$(ls "$ENTRIES" 2>/dev/null | sed -n 's/^\([0-9]*\)\.md$/\1/p' | sort -n | tail -1)
   id=$(printf '%04d' $((10#${last:-0} + 1)))
   file=$ENTRIES/$id.md
   ( set -C
@@ -149,13 +180,21 @@ summary() { # stdin -> summary.md; every statement cites live entries
   tr -d '\r' > "$tmp"
   grep -q '[^[:space:]]' "$tmp" || { rm -f "$tmp"; die "empty summary; summary.md unchanged"; }
   bad=$(awk -F '\t' '
-    FILENAME == ARGV[1] { if ($2 != "superseded") live[$1] = 1; next }
-    /^[[:space:]]*$/ || /^#/ { next }
+    FILENAME == ARGV[1] { known[$1] = 1; if ($2 != "superseded") live[$1] = 1; next }
+    /^[[:space:]]*$/ { next }
     { s = $0; n = 0
-      while (match(s, /\[[0-9][0-9][0-9][0-9]\]/)) {
-        id = substr(s, RSTART + 1, 4); s = substr(s, RSTART + RLENGTH); n++
-        if (!(id in live)) print "cites " id " (superseded or unknown): " $0 }
-      if (!n) print "cites no entry: " $0 }
+      while (match(s, /\[[^][]*\]/)) {
+        g = substr(s, RSTART + 1, RLENGTH - 2); s = substr(s, RSTART + RLENGTH)
+        if (g ~ /^[0-9][0-9][0-9][0-9]$/) {
+          n++
+          if (!(g in live)) print "cites " g " (superseded or unknown): " $0
+        } else if (g ~ /^([0-9 #,;&\/.+-]|and)+$/) {
+          m = split(g, part, /[^0-9]+/)
+          for (i = 1; i <= m; i++) if (length(part[i]) == 4 && part[i] in known) {
+            n++; print "write one bracket per id, like [0003] [0004]: " $0; break }
+        }
+      }
+      if (!n && $0 !~ /^#+([[:space:]]|$)/) print "cites no entry: " $0 }
   ' <(rows) "$tmp")
   if [ -n "$bad" ]; then rm -f "$tmp"; echo "REFUSED: summary.md unchanged."; echo "$bad"; exit 3; fi
   mv "$tmp" "$DIR/summary.md"
@@ -165,13 +204,16 @@ summary() { # stdin -> summary.md; every statement cites live entries
 find_() {
   [ $# -ge 1 ] || die "find needs words"
   words=$(printf '%s ' "$@" | tr 'A-Z' 'a-z')
-  out=$(rows | awk -F '\t' -v words="$words" '
-    BEGIN { n = split(words, w, " ") }
+  all=$(rows | words=$words awk -F '\t' '
+    BEGIN { n = split(ENVIRON["words"], w, " ") }
     { hay = tolower($5 " " $6 " " $7 " " $9 " " $10); hits = 0
       for (i = 1; i <= n; i++) if (index(hay, w[i])) hits++
       if (hits) printf "%d\t%d\t%s\n", ($2 == "superseded" ? 0 : 1), hits, $0 }
-  ' | sort -t "$(printf '\t')" -k1,1nr -k2,2nr | head -12 | cut -f3- | line)
-  [ -n "$out" ] && echo "$out" || echo "NOT RECORDED: no entry matches"
+  ' | sort -t "$(printf '\t')" -k1,1nr -k2,2nr -k3,3nr)
+  [ -n "$all" ] || { echo "NOT RECORDED: no entry matches"; return 0; }
+  printf '%s\n' "$all" | head -12 | cut -f3- | line
+  total=$(printf '%s\n' "$all" | wc -l)
+  [ "$total" -le 12 ] || echo "($((total - 12)) more not shown; add words)"
 }
 
 case $CMD in
@@ -180,9 +222,8 @@ case $CMD in
   show)
     [ $# -ge 1 ] || die "show needs ids"
     for id in "$@"; do
-      case $id in ''|*[!0-9]*) die "show takes entry ids (numbers); use find for words" ;; esac
-      f=$ENTRIES/$(printf '%04d' $((10#${id//[!0-9]/}))).md
-      [ -f "$f" ] && cat "$f" || echo "no entry $id"
+      n=$(num "$id") || die "show takes entry ids (numbers); use find for words"
+      [ -f "$ENTRIES/$n.md" ] && cat "$ENTRIES/$n.md" || echo "no entry $id"
     done ;;
   topics) rows | awk -F '\t' '$2 != "superseded" { c[$5]++ } END { for (t in c) print t, c[t] }' | sort ;;
   summary) summary ;;
