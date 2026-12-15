@@ -13,14 +13,14 @@ description: >-
   compaction, personal preferences (memory).
 ---
 
-Scribe method: `agents/scribe.md`.
+Scribe method: `agents/scribe.md`. Check method: `canon-check.md` beside this file.
 
 When to use one:
-Likely to be compacted, or work continues in another session. Task you'll finish in one sitting needs none. User says stop → drop it.
+Work continues in another session, or you're likely compacted. User says stop → drop it.
 
 Start:
-1. One subject, one folder, one live Scribe. Folder: `.scribe/<subject>/` in workspace (main checkout root when repo; session confined to a git worktree → that worktree's root, Scribe can't write outside it; folder dies with worktree, so before worktree is removed copy it to main checkout's `.scribe/`, or ask user to); reuse subject's folder if any. Ensure `.scribe/.gitignore` holds `*`. Other place only if user wants; keep out of git.
-2. Start via Agent tool: `subagent_type` `electrified-cortex-skills:scribe` (none → `dispatch`, told to follow `agents/scribe.md` by full path), `model: sonnet`, `effort: low`. First prompt gives `Folder: <full path>`; new folder → add what already holds and still matters.
+1. One subject, one folder, one live Scribe. Folder: `.scribe/<subject>/` in workspace (main checkout root when repo; session confined to a git worktree → that worktree's root, and before worktree is removed copy folder to main checkout's `.scribe/`, or ask user to); reuse subject's folder if any. Ensure `.scribe/.gitignore` holds `*`. Other place only if user wants; keep out of git.
+2. Start via Agent tool: `subagent_type` `electrified-cortex-skills:scribe` (none → `dispatch`, told to follow `agents/scribe.md` by full path), `model: sonnet`, `effort: medium`. First prompt gives `Folder: <full path>`; new folder → add what already holds and still matters.
 3. Leave one line in memory notes: `Scribe record for <subject>: <folder>.` Don't copy decisions themselves into memory or notes.
 
 Message same Scribe again with `SendMessage`. Gone, or history grown large → new one on same folder.
@@ -32,6 +32,25 @@ Ask it:
 "What did we decide about X?", and before acting on something that may already be settled. Wait for answer before acting; don't answer from memory.
 
 After compaction or restart, list folder's `canon/`, read `open.md` + pages on matter at hand before deciding anything.
+
+Check the canon:
+Fresh agent checks canon, not you, not Scribe.
+
+| When | Check |
+| --- | --- |
+| Decision replaces earlier one | `model: haiku`, `Records:` its file |
+| About every 10 records | `model: haiku`, `Records:` files since last check |
+| Before acting on something big from canon | `model: haiku`, `Records:` records behind that action, else latest ones |
+| Resuming after compaction or restart | First `model: haiku`, `Records:` latest ~10 dated record files (list newest date folder(s)). After Scribe's reply to its findings, then `model: sonnet`, `effort: medium`, `Records: all`, as an extra read. No dated record files yet → sonnet check only |
+| Haiku check finds 3 or more | After Scribe's reply to its report, then `model: sonnet`, `effort: medium`, `Records: all` |
+
+Name files as `record/<date>/<file>`; `Records:` never empty. Check after Scribe's reply to the record. Start `dispatch` with only: `Read and follow <full path of canon-check.md>. Folder: <full path>. Records: <...>`. Nothing from conversation or Scribe.
+
+| Check replies | Do |
+| --- | --- |
+| `clean` | Done. |
+| `not checked` | Fix the input, check again once; still `not checked` → tell user only if decision needed. |
+| Anything else | Send report once, unchanged, to live Scribe as its own message, first line `not a record: check these`; wait for reply before acting on something big. No live Scribe (e.g. after restart) → start one with `Folder:` first, then send that message. |
 
 When it speaks up:
 
@@ -46,7 +65,7 @@ When it speaks up:
 Can't be reached → send once more, then new one on same folder.
 
 Stay quiet:
-Don't talk to user about Scribe. Only a conflict, question needing them, and answer to their own question reach them, in your own words.
+Don't talk to user about Scribe. Only a conflict, question needing them, and answer to their own question reach them, in your own words. Checks too.
 
 Related:
 `dispatch` (launch sub-agent), `delegate` (hand work to another session).
