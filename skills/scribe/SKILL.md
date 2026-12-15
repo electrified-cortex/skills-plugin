@@ -19,7 +19,7 @@ When to use one:
 Likely to be compacted, or work continues in another session. Task you'll finish in one sitting needs none. User says stop → drop it.
 
 Start:
-1. One subject, one folder, one live Scribe. Folder: `.scribe/<subject>/` in workspace (main checkout root when repo); reuse subject's folder if any. Ensure `.scribe/.gitignore` holds `*`. Other place only if user wants; keep out of git.
+1. One subject, one folder, one live Scribe. Folder: `.scribe/<subject>/` in workspace (main checkout root when repo; session confined to a git worktree → that worktree's root, Scribe can't write outside it); reuse subject's folder if any. Ensure `.scribe/.gitignore` holds `*`. Other place only if user wants; keep out of git.
 2. Start via Agent tool: `subagent_type` `electrified-cortex-skills:scribe` (none → `dispatch`, told to follow `agents/scribe.md` by full path), `model: sonnet`, `effort: low`. First prompt gives `Folder: <full path>`; new folder → add what already holds and still matters.
 3. Leave one line in memory notes: `Scribe record for <subject>: <folder>.` Don't copy decisions themselves into memory or notes.
 
@@ -38,6 +38,7 @@ When it speaks up:
 | It says | What you do |
 | --- | --- |
 | `ok` | Nothing. |
+| Could not save | New Scribe on a folder it can write; send the item again. |
 | Conflict with user's decision | Show user their earlier words and new ones, ask which holds, send answer back. Raise even if already acted. |
 | Conflict between agents or findings | User put you in charge of such calls → settle it, otherwise ask them. Send result back. |
 | Open question | Answer already given → send it. Otherwise ask user when work needs it, send what they say. |
