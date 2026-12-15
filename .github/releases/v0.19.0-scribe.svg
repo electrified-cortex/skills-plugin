@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-labelledby="t d">
+  <title id="t">Scribe 0.19: one file per message</title>
+  <desc id="d">What you and your agents decide goes to the Scribe. Each message is written to its own file, in a folder per day, named by time, topic and subject, and the canon folder keeps the current picture. The image adapts to light and dark mode.</desc>
+  <style>
+    :root {
+      --bg1: #f8fafc; --bg2: #e3e9ff;
+      --title: #0f172a; --sub: #475569; --cap: #5b6b82;
+      --line: #64748b;
+      --tile: #ffffff; --tile-s: #94a3b8; --ink: #1e293b; --page: #eef2ff;
+      --ask: #fff7e6; --ask-s: #b45309; --ask-t: #7c3d06;
+      --hex1: #2dd4bf; --hex2: #0f766e; --hex-s: #0f766e; --acc: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg1: #0b1020; --bg2: #1b1740;
+        --title: #f8fafc; --sub: #b4c2da; --cap: #93a4c4;
+        --line: #7c8aa5;
+        --tile: #1e293b; --tile-s: #52627c; --ink: #e2e8f0; --page: #27334a;
+        --ask: #3a2a0b; --ask-s: #f59e0b; --ask-t: #fde9b5;
+        --hex1: #2dd4bf; --hex2: #0f766e; --hex-s: #5eead4; --acc: #5eead4;
+      }
+    }
+    .s-bg1 { stop-color: var(--bg1); } .s-bg2 { stop-color: var(--bg2); }
+    .s-hex1 { stop-color: var(--hex1); } .s-hex2 { stop-color: var(--hex2); }
+    .font { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .title { fill: var(--title); } .sub { fill: var(--sub); } .cap { fill: var(--cap); }
+    .ink { fill: var(--ink); } .acc { fill: var(--acc); }
+    .flow { fill: none; stroke: var(--line); stroke-width: 2; }
+    .arrowhead { fill: var(--line); }
+    .tile { fill: var(--tile); stroke: var(--tile-s); stroke-width: 1.5; }
+    .page { fill: var(--page); stroke: var(--tile-s); stroke-width: 1; }
+    .ask { fill: var(--ask); stroke: var(--ask-s); stroke-width: 2; }
+    .ask-t { fill: var(--ask-t); }
+    .ask-flow { fill: none; stroke: var(--ask-s); stroke-width: 2; stroke-dasharray: 6 5; }
+    .ask-head { fill: var(--ask-s); }
+    .hex { stroke: var(--hex-s); stroke-width: 2.5; }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-bg1"/><stop offset="1" class="s-bg2"/></linearGradient>
+    <linearGradient id="hexbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s-hex1"/><stop offset="1" class="s-hex2"/></linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker>
+    <marker id="ask-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ask-head" d="M0,0 L10,5 L0,10 z"/></marker>
+  </defs>
+  <rect width="1200" height="450" rx="18" fill="url(#bg)"/>
+  <g class="font">
+    <text x="60" y="84" class="title" font-size="52" font-weight="700">Scribe</text>
+    <text x="232" y="84" class="sub" font-size="26">one file per message</text>
+
+    <rect class="tile" x="70" y="185" width="270" height="110" rx="14"/>
+    <text x="205" y="233" text-anchor="middle" class="ink" font-size="24" font-weight="600">You decide</text>
+    <text x="205" y="265" text-anchor="middle" class="cap" font-size="18">and so do your agents</text>
+
+    <path class="flow" d="M345,240 H478" marker-end="url(#arr)"/>
+    <polygon class="hex" fill="url(#hexbg)" points="648,240 599,325 501,325 452,240 501,155 599,155" transform="translate(32,0)"/>
+    <text x="582" y="237" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="700">Scribe</text>
+    <text x="582" y="266" text-anchor="middle" fill="#ffffff" font-size="17">says only "ok"</text>
+
+    <path class="flow" d="M672,205 C730,160 720,130 768,128" marker-end="url(#arr)"/>
+    <path class="flow" d="M686,250 C730,260 730,330 768,330" marker-end="url(#arr)"/>
+    <rect class="tile" x="775" y="40" width="365" height="195" rx="14"/>
+    <text x="795" y="75" class="ink" font-size="23" font-weight="600">record/2026-12-14/</text>
+    <text x="795" y="100" class="cap" font-size="16">each message, word for word</text>
+    <rect class="page" x="795" y="116" width="325" height="44" rx="8"/>
+    <text x="810" y="144" class="ink" font-size="17">203015-release-ship-date.md</text>
+    <rect class="page" x="795" y="170" width="325" height="44" rx="8"/>
+    <text x="810" y="198" class="ink" font-size="17">204102-api-drop-old-version.md</text>
+    <rect class="tile" x="775" y="260" width="365" height="135" rx="14"/>
+    <text x="795" y="295" class="ink" font-size="23" font-weight="600">canon/</text>
+    <text x="1120" y="295" text-anchor="end" class="cap" font-size="16">what holds now</text>
+    <rect class="page" x="795" y="312" width="155" height="60" rx="8"/>
+    <text x="872" y="348" text-anchor="middle" class="ink" font-size="19">release.md</text>
+    <rect class="ask" x="965" y="312" width="155" height="60" rx="8"/>
+    <text x="1042" y="348" text-anchor="middle" class="ask-t" font-size="19">open.md</text>
+    <path class="ask-flow" d="M560,332 C540,410 240,420 205,302" marker-end="url(#ask-arr)"/>
+    <rect class="ask" x="250" y="368" width="420" height="52" rx="26"/>
+    <text x="460" y="401" text-anchor="middle" class="ask-t" font-size="19">"You said Friday, now Wednesday. Which holds?"</text>
+    <text x="1140" y="428" text-anchor="end" class="acc" font-size="18" font-weight="600">No script. No index. Plain files.</text>
+  </g>
+</svg>
