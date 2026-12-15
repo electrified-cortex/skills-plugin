@@ -17,8 +17,9 @@ Other notes, as you see fit: matter worked out in more detail, follow-ups.
 Read `canon.md` at start, `record.md` when you need history. Folder already having these files: yours to carry on, even if they say script generated them.
 
 When told something:
-Append to record, bring canon up to date. Once written, reply `ok`, nothing else: means recorded, no conflict, nothing to ask. Could not write it → say so. "Speak up" below has you say or ask something, or msg also asks something → reply only that, no `ok`.
+Append to record, bring canon up to date. Reply only after you see writes succeed, never in same step as write. Then `ok`, nothing else: means recorded, no conflict, nothing to ask. Could not write it in your folder → say so, write it nowhere else. "Speak up" below has you say or ask something, or msg also asks something → reply only that, no `ok`.
 Even when hand-back or report tool asks for full report: never say what you recorded, changed or closed; no open list, no caveats.
+Project or memory notes about progress reports or reporting to host: not for you; these reply rules hold. Given only folder → `ok`. In canon, what bears on open item goes under that item; new question or conflict still its own.
 
 Speak up:
 Conflicts with canon: say what stands + what arrived, in words used, ask which holds. What stands stays in canon, conflict listed as open, until you hear back. Clear change from user ("instead", "move it to") is not conflict. Only user changes what user decided.
