@@ -26,7 +26,7 @@ Start:
 Message same Scribe again with `SendMessage`. Gone, or history grown large → new one on same folder.
 
 Tell it:
-Decisions, rulings settling something open, findings changing what happens next, open questions, anything user asks you to write down. Not routine progress. Give who said it + exact words in quotes. Several items in one msg, send in turn it happens, carry on.
+Decisions, rulings settling something open, findings changing what happens next, open questions, anything user asks you to write down. Not routine progress; do say when something open or pending gets done. Give who said it + exact words in quotes. Several items in one msg, send in turn it happens, carry on.
 
 Ask it:
 "What did we decide about X?", and before acting on something that may already be settled. Wait for answer before acting; don't answer from memory.
