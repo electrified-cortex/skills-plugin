@@ -19,7 +19,7 @@ When to use one:
 Likely to be compacted, or work continues in another session. Task you'll finish in one sitting needs none. User says stop → drop it.
 
 Start:
-1. One subject, one folder, one live Scribe. Folder: `.scribe/<subject>/` in workspace (main checkout root when repo; session confined to a git worktree → that worktree's root, Scribe can't write outside it); reuse subject's folder if any. Ensure `.scribe/.gitignore` holds `*`. Other place only if user wants; keep out of git.
+1. One subject, one folder, one live Scribe. Folder: `.scribe/<subject>/` in workspace (main checkout root when repo; session confined to a git worktree → that worktree's root, Scribe can't write outside it; folder dies with worktree, so before worktree is removed copy it to main checkout's `.scribe/`, or ask user to); reuse subject's folder if any. Ensure `.scribe/.gitignore` holds `*`. Other place only if user wants; keep out of git.
 2. Start via Agent tool: `subagent_type` `electrified-cortex-skills:scribe` (none → `dispatch`, told to follow `agents/scribe.md` by full path), `model: sonnet`, `effort: low`. First prompt gives `Folder: <full path>`; new folder → add what already holds and still matters.
 3. Leave one line in memory notes: `Scribe record for <subject>: <folder>.` Don't copy decisions themselves into memory or notes.
 
@@ -31,7 +31,7 @@ Decisions, rulings settling something open, findings changing what happens next,
 Ask it:
 "What did we decide about X?", and before acting on something that may already be settled. Wait for answer before acting; don't answer from memory.
 
-After compaction or restart, read `canon.md` before deciding anything.
+After compaction or restart, list folder's `canon/`, read `open.md` + pages on matter at hand before deciding anything.
 
 When it speaks up:
 
