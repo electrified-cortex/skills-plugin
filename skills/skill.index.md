@@ -74,7 +74,7 @@ When writing a new Product Requirements Document.
 
 ## scribe
 
-When long-running work is losing track of what was decided: a disposable Scribe sub-agent keeps the Canon.
+Keep a lasting log of what's decided and learned in a piece of work, and turn it into a clear picture of where things stand whenever someone needs it.
 
 → `scribe/SKILL.md`
 
