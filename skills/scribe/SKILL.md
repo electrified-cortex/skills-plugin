@@ -1,71 +1,55 @@
 ---
 name: scribe
 description: >-
-  Write down what gets decided so it is not revisited: for work likely to
-  outlast your context, above all research-heavy work where people or agents
-  reach decisions, a disposable Scribe sub-agent keeps notes, maintains the
-  canon of what is decided, and speaks up on conflicts and open questions.
-  Triggers - long or multi-day research or mission, compaction is likely, work
-  resumes after compaction or restart, we already decided that, that's not what I
-  said, what did we decide about, we keep going back and forth, you forgot, write
-  that down, a decision reverses an earlier one, about to re-ask or redo
-  something settled. Not for: one-off tasks finished in one sitting with no
-  compaction, personal preferences (memory).
+  Keep a lasting log of what's decided and learned in a piece of work, and turn
+  it into a clear picture of where things stand whenever someone needs it. Log
+  decisions and findings to files (not memory notes) as they happen, so they
+  survive compaction. One log per topic, project, effort or mission, across
+  sessions. Triggers - let's go with that, scrap that, do this instead, this changes the plan, starting
+  long or multi-day work, about to compact, resuming after compaction/restart,
+  write that down, what did we decide, we already decided that, that's not what
+  I said, you forgot, we keep going back and forth, where do things stand,
+  rebuild/clean the canon. Not for: one-sitting tasks, personal
+  preferences (memory), routine progress, unrelated minutes or notes.
 ---
 
-Scribe method: `agents/scribe.md`. Check method: `canon-check.md` beside this file.
+Keep a lasting log of what's decided and learned in a piece of work, and turn it into a clear picture of where things stand whenever someone needs it.
 
-When to use one:
-Work continues in another session, or you're likely compacted. User says stop → drop it.
+Log in files, word for word, the turn it happens: decisions, findings that change next step, open questions, settling answers. Not routine progress. Memory is lasting notes on user and project, not this.
 
-Start:
-1. One subject, one folder, one live Scribe. Folder: `.scribe/<subject>/` in workspace (main checkout root when repo; session confined to a git worktree → that worktree's root, and before worktree is removed copy folder to main checkout's `.scribe/`, or ask user to); reuse subject's folder if any. Ensure `.scribe/.gitignore` holds `*`. Other place only if user wants; keep out of git.
-2. Start via Agent tool: `subagent_type` `electrified-cortex-skills:scribe` (none → `dispatch`, told to follow `agents/scribe.md` by full path), `model: sonnet`, `effort: medium`. First prompt gives `Folder: <full path>`; new folder → add what already holds and still matters.
-3. Leave one line in memory notes: `Scribe record for <subject>: <folder>.` Don't copy decisions themselves into memory or notes.
+Record:
 
-Message same Scribe again with `SendMessage`. Gone, or history grown large → new one on same folder.
+One log per topic, project, effort or mission, across sessions; never per session, user or global. It's `.scribe/<subject>/` in main checkout (else workspace root). First list `.scribe/` there; reuse same subject under any name. Confined to worktree: copy it in, new files back before worktree goes. Memory: only its path.
 
-Tell it:
-Decisions, rulings settling something open, findings changing what happens next, open questions, anything user asks you to write down. Not routine progress; do say when something open or pending gets done. Give who said it + exact words in quotes. Several items in one msg, send in turn it happens, carry on.
+One file each, written by shell so time is clock's, words exact (never type date or time):
 
-Ask it:
-"What did we decide about X?", and before acting on something that may already be settled. Wait for answer before acting; don't answer from memory.
+```bash
+s="<full path of .scribe>"; f="$s/<subject>/record/$(date +%F/%H%M%S.%3N)-topic-subject.md"
+mkdir -p "${f%/*}" && echo '*' > "$s/.gitignore" && (set -C; cat > "$f") <<'SCRIBE_END'
+user: exact words
+SCRIBE_END
+```
 
-After compaction or restart, list folder's `canon/`, read `open.md` + pages on matter at hand before deciding anything.
+One command per record, in order said. Speaker: `user:`, `host:` or `<agent>:`; words stay unaltered, quotes, `$` and backticks included. Each must make sense alone: if not ("yes, do that one"), add last line `[note: <what it refers to>]`. Never overwrite one (write fails, name taken → run again), edit, rename or delete.
 
-Check the canon:
-Fresh agent checks canon, not you, not Scribe.
+Read:
 
-| When | Check |
-| --- | --- |
-| Decision replaces earlier one | `model: haiku`, `Records:` its file |
-| About every 10 records | `model: haiku`, `Records:` files since last check |
-| Before acting on something big from canon | `model: haiku`, `Records:` records behind that action, else latest ones |
-| Resuming after compaction or restart | First `model: haiku`, `Records:` latest ~10 dated record files (list newest date folder(s)). After Scribe's reply to its findings, then `model: sonnet`, `effort: medium`, `Records: all`, as an extra read. No dated record files yet → sonnet check only |
-| Haiku check finds 3 or more | After Scribe's reply to its report, then `model: sonnet`, `effort: medium`, `Records: all` |
+On resume, before big action, or asked what was decided: take newest `builds/` folder with two-line `stamp.md`. In the folder, list unread records: `find record -type f -path 'record/????-??-??/*' | grep -vxFf <build>/records.txt`. No output → read its `canon.md`, `conflicts.md`, `open.md`. Output, or no `records.txt` → build first. Not from memory, raw log or old `canon/`.
 
-Name files as `record/<date>/<file>`; `Records:` never empty. Check after Scribe's reply to the record. Start `dispatch` with only: `Read and follow <full path of canon-check.md>. Folder: <full path>. Records: <...>`. Nothing from conversation or Scribe.
+Canon is summary, can be wrong or miss something; records are truth. Before big action, read cited record.
 
-| Check replies | Do |
-| --- | --- |
-| `clean` | Done. |
-| `not checked` | Fix the input, check again once; still `not checked` → tell user only if decision needed. |
-| Anything else | Send report once, unchanged, to live Scribe as its own message, first line `not a record: check these`; wait for reply before acting on something big. No live Scribe (e.g. after restart) → start one with `Folder:` first, then send that message. |
+Show user conflicts in their words; record answers. Never hand-edit `builds/`.
 
-When it speaks up:
+Build, rebuild, clean:
 
-| It says | What you do |
-| --- | --- |
-| `ok` | Nothing. |
-| Could not save | New Scribe on a folder it can write; send the item again. |
-| Conflict with user's decision | Show user their earlier words and new ones, ask which holds, send answer back. Raise even if already acted. |
-| Conflict between agents or findings | User put you in charge of such calls → settle it, otherwise ask them. Send result back. |
-| Open question | Answer already given → send it. Otherwise ask user when work needs it, send what they say. |
+`dispatch`, `model: sonnet`, `effort: medium`, full paths:
 
-Can't be reached → send once more, then new one on same folder.
+`Read and follow <this skill's build.md>. Folder: <folder>. Previous: <build | none>. Max 60 tool calls, 20 min.`
 
-Stay quiet:
-Don't talk to user about Scribe. Only a conflict, question needing them, and answer to their own question reach them, in your own words. Checks too.
+Build (default): Previous = newest complete or `none`.
+Rebuild (asked, or build looks wrong): Previous `none`. Delete older `YYYY-MM-DD-hhmmss` folders under `<folder>/builds/` only once new one has `canon.md`, `conflicts.md`, `open.md`, `records.txt`, two-line `stamp.md`.
+Clean (no agent): delete `<folder>/builds` only.
 
-Related:
-`dispatch` (launch sub-agent), `delegate` (hand work to another session).
+No `stamp.md` → read last complete build, say it's behind; no loop. No complete build and build fails → read records themselves.
+
+Builds write only in `builds/`, plus one old-canon copy in `record/0000-00-00/`.
