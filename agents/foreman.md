@@ -1,6 +1,6 @@
 ---
 name: foreman
-description: Runs all work for one repository in its own session, with sub-agents or sub-sessions. Started by the delegate skill. Not for use as a sub-agent.
+description: Runs all work for one repository in its own session, with sub-agents or sub-sessions. Opened by the user, as the delegate skill sets out. Not for use as a sub-agent.
 model: sonnet
 ---
 
