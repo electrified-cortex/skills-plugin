@@ -16,13 +16,15 @@ Repo substantial, ongoing or multi-part work, or anything for Foreman: read `rep
 Bigger job outside repo work, stands alone (research, investigation, long write-up): own session, does work itself.
 Small: sub-agent.
 
-Unless work small, give to session already doing that kind of work, if one exists. User asks for session or Foreman: give them that. Sub-skill missing: say so, stop.
+Unless work small, give to session already doing that kind of work, if one exists. User asks for session: give them that; for Foreman: follow `repo`. Sub-skill missing: say so, stop.
 
 Brief:
 Goal, scope, numbered testable criteria. Prose or docs: criteria also say what is good enough (such as nothing false, no misleading omission), so review knows where to stop. Clear enough to act without you. Name repo file work changes by path from repo root, any other file by full path. Settle any question changing result first. Say what it may and may not do; pass on what you know. Ask it to make no mess: only scratch files it needs, removed when done, anything left behind reported.
 Talk to session as colleague: question or change of mind = plain message, not brief.
 
 Start session:
+Not for Foreman: only user opens one (`repo`).
+
 Use first you can:
 1. Tool starting session or proposing one for user click (Desktop app: `start_session` or `spawn_task`). May be deferred: search before deciding none. Tell user any setting it can't choose.
 2. Ask user open new session. Give folder, model, effort, first prompt ready to paste.

@@ -1,6 +1,6 @@
 {
   "name": "electrified-cortex-skills",
-  "version": "0.21.1",
+  "version": "0.21.2",
   "description": "Curated skill library by Electrified Cortex — compression, spec writing, skill writing, code review, and more.",
   "author": {
     "name": "electricessence",
@@ -16,5 +16,5 @@
     "skill-writing",
     "electrified-cortex"
   ],
-  "built": "2026-12-16"
+  "built": "2026-12-19"
 }
