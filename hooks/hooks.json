@@ -1,0 +1,16 @@
+{
+  "description": "Reminds a Foreman to set a wake-up while helpers run, and once to close out when the last one has finished. Silent in every other session, and where only PowerShell is there to run it.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\nf=\"${CLAUDE_PLUGIN_ROOT}/skills/delegate/hooks/foreman-idle.sh\"\n[ -r \"$f\" ] || exit 0\n. \"$f\"\nexit\n#> > $null",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
