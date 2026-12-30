@@ -72,6 +72,14 @@ When auditing a Product Requirements Document for structure, scope, and complete
 
 When writing a new Product Requirements Document.
 
+## research-auditing
+
+When a finished research report needs an independent check, your own as the last step or one from outside. Opens its pages, counts what they confirm and draws a badge: letter, colour, percentage.
+
+## research-discipline
+
+When you are about to look something up on the web, or a decision rests on what you find. How to research, and why: nine firm rules, and advice with its reasons. Facts only: `scout`. Bugs in your own code: not this.
+
 ## scribe
 
 Keep a lasting log of what's decided and learned in a piece of work, and turn it into a clear picture of where things stand whenever someone needs it.
