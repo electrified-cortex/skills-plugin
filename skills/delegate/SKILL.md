@@ -5,7 +5,7 @@ description: >-
   it: another session, a sub-session, a research session, or a repository's
   Foreman (starting one, finding it, sending or changing its work). Triggers -
   /delegate, delegate this, hand this off, have another session do it, spin up a
-  foreman, tell the foreman.
+  foreman, tell the foreman, set up a researcher, researcher pod.
 ---
 
 You decide what gets done, judge results. Don't implement what you hand over. User direction first, then repo rules, then this skill; repo rules may tighten limits, never loosen.
@@ -14,6 +14,7 @@ Pick who gets it:
 Decide first:
 Repo substantial, ongoing or multi-part work, or anything for Foreman: read `repo/SKILL.md` in this skill's folder before find, start or message one; follow it with this file.
 Bigger job outside repo work, stands alone (research, investigation, long write-up): own session, does work itself.
+User wants a researcher or researcher pod set up: follow `researcher/setup.md` in this skill's folder.
 Small: sub-agent.
 
 Unless work small, give to session already doing that kind of work, if one exists. User asks for session: give them that; for Foreman: follow `repo`. Sub-skill missing: say so, stop.
