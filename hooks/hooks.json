@@ -1,5 +1,5 @@
 {
-  "description": "Reminds a Foreman to set a wake-up while helpers run, and once to close out when the last one has finished. Silent in every other session, and where only PowerShell is there to run it.",
+  "description": "Reminds a Foreman to set a wake-up while helpers run, and once to close out when the last one has finished. Silent in every other session, and where only PowerShell is there to run it. Checks the addresses that the researcher and source-checker agents fetch; silent for every other agent and in the main session, and where only PowerShell is there to run it.",
   "hooks": {
     "Stop": [
       {
@@ -7,6 +7,18 @@
           {
             "type": "command",
             "command": "echo `# <#` >/dev/null\nf=\"${CLAUDE_PLUGIN_ROOT}/skills/delegate/hooks/foreman-idle.sh\"\n[ -r \"$f\" ] || exit 0\n. \"$f\"\nexit\n#> > $null",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null\ninput=$(cat)\ncase $input in\n  *'\"agent_type\":\"electrified-cortex-skills:researcher\"'* | *'\"agent_type\": \"electrified-cortex-skills:researcher\"'* | *'\"agent_type\":\"electrified-cortex-skills:research-source-checker\"'* | *'\"agent_type\": \"electrified-cortex-skills:research-source-checker\"'*) ;;\n  *) exit 0 ;;\nesac\nf=\"${CLAUDE_PLUGIN_ROOT}/skills/research-discipline/hooks/researcher-url-guard.sh\"\n(set -- \"$input\"; . \"$f\"; exit 3)\ncase $? in\n  0) exit 0 ;;\n  2) exit 2 ;;\nesac\necho 'researcher-url-guard: refused (the guard did not run). Do not retry. Report this address as not opened.' >&2\nexit 2\n#> > $null",
             "timeout": 10
           }
         ]

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-labelledby="t d">
+  <title id="t">Research you can check: a question, a report, an independent audit and a counted badge</title>
+  <desc id="d">A question goes to the researcher, which reads pages and writes a report. An independent audit opens the pages again and a script counts a badge: letter, colour and percentage. The image adapts to light and dark mode.</desc>
+  <style>
+    :root {
+      --bg1: #f8fafc; --bg2: #e3e9ff;
+      --title: #0f172a; --sub: #475569; --cap: #5b6b82;
+      --line: #64748b; --deco: #c7d2fe;
+      --tile: #ffffff; --tile-s: #94a3b8; --ink: #1e293b;
+      --ask: #fff7e6; --ask-s: #b45309; --ask-t: #7c3d06;
+      --hex1: #2dd4bf; --hex2: #0f766e; --hex-s: #0f766e; --pill: #0f766e; --acc: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg1: #0b1020; --bg2: #1b1740;
+        --title: #f8fafc; --sub: #b4c2da; --cap: #93a4c4;
+        --line: #7c8aa5; --deco: #334155;
+        --tile: #1e293b; --tile-s: #52627c; --ink: #e2e8f0;
+        --ask: #3a2a0b; --ask-s: #f59e0b; --ask-t: #fde9b5;
+        --hex1: #2dd4bf; --hex2: #0f766e; --hex-s: #5eead4; --pill: #0f766e; --acc: #5eead4;
+      }
+    }
+    .s-bg1 { stop-color: var(--bg1); } .s-bg2 { stop-color: var(--bg2); }
+    .s-hex1 { stop-color: var(--hex1); } .s-hex2 { stop-color: var(--hex2); }
+    .font { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .title { fill: var(--title); } .sub { fill: var(--sub); } .cap { fill: var(--cap); }
+    .ink { fill: var(--ink); } .acc { fill: var(--acc); }
+    .flow { fill: none; stroke: var(--line); stroke-width: 2; }
+    .arrowhead { fill: var(--line); }
+    .deco { fill: none; stroke: var(--deco); stroke-width: 1.5; opacity: 0.7; }
+    .tile { fill: var(--tile); stroke: var(--tile-s); stroke-width: 1.5; }
+    .ask { fill: var(--ask); stroke: var(--ask-s); stroke-width: 2; }
+    .ask-t { fill: var(--ask-t); }
+    .ask-flow { fill: none; stroke: var(--ask-s); stroke-width: 2; stroke-dasharray: 6 5; }
+    .ask-head { fill: var(--ask-s); }
+    .hex { stroke: var(--hex-s); stroke-width: 2.5; }
+    .pill { fill: var(--pill); }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="s-bg1"/>
+      <stop offset="1" class="s-bg2"/>
+    </linearGradient>
+    <linearGradient id="hexbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="s-hex1"/>
+      <stop offset="1" class="s-hex2"/>
+    </linearGradient>
+    <polygon id="hexS" points="34,0 17,29.4 -17,29.4 -34,0 -17,-29.4 17,-29.4"/>
+    <polygon id="hexA" points="72,0 36,62.4 -36,62.4 -72,0 -36,-62.4 36,-62.4"/>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrowhead" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+    <marker id="ask-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="ask-head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="450" rx="18" fill="url(#bg)"/>
+
+  <g class="font">
+    <text class="title" x="60" y="82" font-size="42" font-weight="700">Research you can check</text>
+    <text class="sub" x="60" y="118" font-size="20">Find it, show the page's own words, then let somebody else count what holds.</text>
+
+    <rect class="tile" x="60" y="190" width="220" height="110" rx="12"/>
+    <text class="ink" x="170" y="238" font-size="20" font-weight="600" text-anchor="middle">Your question</text>
+    <text class="cap" x="170" y="268" font-size="16" text-anchor="middle">"Is this true?"</text>
+
+    <path class="flow" d="M288,245 L342,245" marker-end="url(#arr)"/>
+
+    <rect class="tile" x="350" y="190" width="220" height="110" rx="12"/>
+    <text class="ink" x="460" y="238" font-size="20" font-weight="600" text-anchor="middle">Researcher</text>
+    <text class="cap" x="460" y="268" font-size="16" text-anchor="middle">reads pages, quotes them</text>
+
+    <path class="flow" d="M578,245 L632,245" marker-end="url(#arr)"/>
+
+    <rect class="ask" x="640" y="190" width="220" height="110" rx="12"/>
+    <text class="ask-t" x="750" y="238" font-size="20" font-weight="600" text-anchor="middle">Independent audit</text>
+    <text class="ask-t" x="750" y="268" font-size="16" text-anchor="middle">opens every page again</text>
+
+    <path class="flow" d="M868,245 L932,245" marker-end="url(#arr)"/>
+
+    <g transform="translate(1020,245)">
+      <use href="#hexA" class="hex" fill="url(#hexbg)"/>
+      <text x="0" y="22" font-size="62" font-weight="700" text-anchor="middle" fill="#ffffff">A</text>
+    </g>
+    <text class="ink" x="1020" y="340" font-size="18" font-weight="600" text-anchor="middle">Counted badge</text>
+    <text class="cap" x="1020" y="364" font-size="15" text-anchor="middle">letter, colour, percentage</text>
+
+    <text class="cap" x="60" y="400" font-size="17">research-discipline  ·  researcher  ·  research-auditing</text>
+  </g>
+</svg>
