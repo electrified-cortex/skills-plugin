@@ -16,6 +16,8 @@ pareto-rank: pareto front, rank by multiple dimensions, non-dominated sort, mult
 plan-audit-implement-verify: PAIV, plan a change, audit my plan, implement this plan, verify this change, no cowboy, before I delete
 prd-auditing: audit this PRD, review the PRD, check PRD quality, validate product requirements document, PRD audit
 prd-writing: write a PRD, draft product requirements, author a PRD, new product requirements document, create PRD
+research-auditing: /research-auditing, audit this research, research badge, badge this report, check this report's sources, how reliable is this research
+research-discipline: research, research this, find out why, why does X fail, is this true, verify a claim, what should I use, compare options, recommend something
 scribe: let's go with that, scrap that and do this instead, this changes the plan, starting long work, about to compact, resuming after compaction, write that down, what did we decide, we already decided that, that's not what I said, you forgot, we keep going back and forth, where do things stand, rebuild the canon, clean the canon
 scout: /scout, use scout, use haiku, look up, find out, who changed, check the status of, cheap look
 skill-auditing: audit this skill, check skill quality, review skill compliance, validate skill structure, skill audit
