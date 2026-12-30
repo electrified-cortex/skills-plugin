@@ -41,8 +41,8 @@ step 3. Needs Claude Code and `git`.
    The newest version is on the
    [releases page](https://github.com/electrified-cortex/skills-plugin/releases/latest).
 
-The plugin also installs its agents (`dispatch`, `scout`, `orchestrator`). No
-agent files need copying.
+The plugin also installs its agents, such as `researcher`, `scout` and
+`dispatch`. No agent files need copying.
 
 ## Update in Claude Code
 
@@ -57,6 +57,24 @@ claude plugin update electrified-cortex-skills@electrified-cortex
 Installed at more than one scope (for example user and project)? Add
 `--scope user`, `--scope project` or `--scope local` and run the update once
 per scope. `claude plugin list` shows the installed version and scope.
+
+## Research
+
+Nothing to set up. In any Claude Code session, ask:
+
+> Have the researcher find out whether X is true.
+
+The `researcher` agent reads the web in its own context and returns a report
+with its sources. It sees nothing of your conversation, so ask a question that
+stands alone, and leave out anything private.
+
+To have a report checked, say "audit this research". Separate agents check its
+sources, and a script counts a badge: letter, colour, percentage. The badge
+needs [Node.js](https://nodejs.org).
+
+Want a session that stays open for questions and keeps every report? Say
+"set up a researcher pod", and Claude prepares a folder for you to open. For a
+single question you do not need one.
 
 ## Set me up in VS Code (GitHub Copilot)
 
