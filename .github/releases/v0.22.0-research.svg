@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-labelledby="t d">
   <title id="t">Research you can check: a question, a report, an independent audit and a counted badge</title>
-  <desc id="d">A question goes to the researcher, which reads pages and writes a report. An independent audit opens the pages again and a script counts a badge: letter, colour and percentage. The image adapts to light and dark mode.</desc>
+  <desc id="d">A question goes to the researcher, which reads pages and writes a report. An independent audit checks the sources and a script counts a badge: letter, colour and percentage. The image adapts to light and dark mode.</desc>
   <style>
     :root {
       --bg1: #f8fafc; --bg2: #e3e9ff;
@@ -75,7 +75,7 @@
 
     <rect class="ask" x="640" y="190" width="220" height="110" rx="12"/>
     <text class="ask-t" x="750" y="238" font-size="20" font-weight="600" text-anchor="middle">Independent audit</text>
-    <text class="ask-t" x="750" y="268" font-size="16" text-anchor="middle">opens every page again</text>
+    <text class="ask-t" x="750" y="268" font-size="16" text-anchor="middle">checks the sources</text>
 
     <path class="flow" d="M868,245 L932,245" marker-end="url(#arr)"/>
 
